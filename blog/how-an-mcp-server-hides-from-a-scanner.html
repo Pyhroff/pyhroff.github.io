@@ -59,11 +59,11 @@
     <div class="table-wrap"><table>
         <thead><tr><th>Trick</th><th>Old result</th><th>Fix</th></tr></thead>
         <tbody>
-        <tr class="hl"><td>Poisoned tool on page 2 of <code>tools/list</code></td><td>No findings, exit 0</td><td>Follow <code>nextCursor</code>; fail on loops</td></tr>
-        <tr class="hl"><td>Log notification before the HTTP response</td><td>No findings, exit 0</td><td>Parse SSE properly; match the request id</td></tr>
-        <tr class="hl"><td>Instruction in a parameter description</td><td>0 findings</td><td>Scan every model-visible schema string</td></tr>
-        <tr><td>Tool named <code>add[/]</code></td><td>Crash, exit 1, no SARIF</td><td>Print server text as plain text</td></tr>
-        <tr><td>100 KB <code>tools/list</code> line</td><td>"Could not connect", exit 2</td><td>16 MiB line limit</td></tr>
+        <tr class="hl"><td>Poisoned tool on page 2 of <code>tools/list</code></td><td>No findings, exit 0</td><td>Read every page</td></tr>
+        <tr class="hl"><td>Log line before the HTTP response</td><td>No findings, exit 0</td><td>Match the response id</td></tr>
+        <tr class="hl"><td>Instruction in a parameter description</td><td>0 findings</td><td>Scan schema strings</td></tr>
+        <tr><td>Tool named <code>add[/]</code></td><td>Crash, exit 1, no SARIF</td><td>Plain-text output</td></tr>
+        <tr><td>100 KB <code>tools/list</code> line</td><td>"Could not connect", exit 2</td><td>16 MiB limit</td></tr>
         </tbody>
     </table></div>
 
