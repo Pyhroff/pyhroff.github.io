@@ -29,7 +29,7 @@
 <div class="contact">9597691821 &nbsp;|&nbsp; praisingharris@gmail.com &nbsp;|&nbsp; <a href="https://github.com/Pyhroff">github.com/Pyhroff</a> &nbsp;|&nbsp; <a href="https://pyhroff.github.io">pyhroff.github.io</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/praising-harris-8a3320330">linkedin.com/in/praising-harris-8a3320330</a> &nbsp;|&nbsp; <a href="https://tryhackme.com/p/Pyhroff">tryhackme.com/p/Pyhroff</a></div>
 
 <h2>Summary</h2>
-<p>Computer science undergraduate with a cybersecurity background who builds security tooling for LLM agents, and the agent and distributed systems themselves, in Python. 7 merged upstream pull requests and 4 PyPI packages. Measures what the tools miss and reports false-positive rates and negative results next to the headline numbers.</p>
+<p>Computer science undergraduate with a cybersecurity background who builds security tooling for LLM agents, and the agent and distributed systems themselves, in Python. 8 merged upstream pull requests and 4 PyPI packages. Measures what the tools miss and reports false-positive rates and negative results next to the headline numbers.</p>
 
 <h2>Education</h2>
 <div class="head"><span><b>Indian Institute of Information Technology, Kottayam</b> &mdash; B.Tech Computer Science &amp; Engineering (Cybersecurity)</span><span class="r">2024 &ndash; 2028 (expected) &nbsp;|&nbsp; CGPA 7.9</span></div>
@@ -49,7 +49,7 @@
 <div class="item"><div class="head"><span><b>MCP scan study + mcpaudit</b> &mdash; hand-labelled evaluation of 135 public MCP-server repositories</span><span class="r">github.com/Pyhroff/mcp-scan-study</span></div>
 <ul><li>Found no genuine tool poisoning in the wild; measured that mcpaudit's HIGH scope findings were right only 37.5% of the time, rewrote the rule, and re-measured on a held-out sample (64.3%) and on a blind-labelled fresh corpus (40% to 72.7%, all 16 accurate findings kept). Reported confidence intervals and the study's limits.</li></ul></div>
 
-<div class="item"><div class="head"><span><b>Kronos-KV</b> &mdash; replicated key-value store on Raft over TCP, pure Python (stdlib only)</span><span class="r">github.com/Pyhroff/kronos-kv</span></div>
+<div class="item"><div class="head"><span><b>Kronos-KV</b> &mdash; replicated key-value store on Raft over TCP, pure Python (stdlib only)</span><span class="r">private repo, code on request</span></div>
 <div class="sub">Python &middot; asyncio &middot; Raft &middot; write-ahead log &middot; Hypothesis</div>
 <ul><li>Built durable Raft nodes (term, vote and log fsynced before replying) driving a crash-safe log-structured engine. Property-based testing found a Raft safety bug (a leader could commit an entry held by fewer than a majority) that I fixed; crash-injection at every WAL byte offset fixed a recovery bug. Verified with chaos runs (leader crashes, partitions) checked by a linearizability checker I wrote.</li></ul></div>
 
@@ -61,9 +61,9 @@
 <ul><li>8 LLM providers behind one failover router, 9 tool-scoped agents, embedding memory, 100 offline tests. Traced a local-model slowdown to Ollama's thinking mode and fixed it with a native adapter (about 100 s to 10 s per call, measured).</li></ul></div>
 
 <h2>Open source</h2>
-<div class="item"><div class="head"><span><b>7 pull requests merged, 13 open</b> (13 Nov 2026): SQLGlot, SQLFluff, LiteLLM, FastMCP, CrewAI, PennyLane, Qualtran</span><span class="r">pyhroff.github.io/#upstream</span></div>
+<div class="item"><div class="head"><span><b>8 pull requests merged</b> (30 Nov 2026): SQLGlot, SQLFluff, LiteLLM, FastMCP</span><span class="r">pyhroff.github.io/#upstream</span></div>
 <ul>
-<li><b>Merged:</b> SQLGlot #8780 (lambda transpilation mutated a shared AST node); FastMCP #6063 (sandbox time limit ignored host callbacks); LiteLLM #47091; SQLFluff #8899, #8901, #8902, #9059. <b>Open:</b> LiteLLM #47105 (empty model list fell back to access to every model); CrewAI #8240.</li>
+<li><b>Merged:</b> SQLGlot #8780 (lambda transpilation mutated a shared AST node); FastMCP #6063 (sandbox time limit ignored host callbacks); LiteLLM #47091; SQLFluff #8899, #8900, #8901, #8902, #9059.</li>
 </ul></div>
 
 <h2>Skills</h2>
