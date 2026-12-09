@@ -266,23 +266,23 @@ h2 span { color: var(--blue); }
 .bar-qwen { width: 100%; }
 .bar-llama { width: 70%; background: var(--lime); }
 
-.lucid { background: #f0dccc; }
+.flagship {
+    background: var(--blue-dark);
+    color: white;
+}
 
-.metric {
+.flagship .visual-label { color: var(--lime); }
+
+.scan-surface {
     display: flex;
     align-items: baseline;
-    flex-wrap: wrap;
-    gap: .1rem .6rem;
+    gap: .5rem;
+    border-bottom: 1px solid #ffffff40;
+    font: 700 .82rem/1.25 var(--sans);
+    padding-block: .23rem .42rem;
 }
 
-.metric strong {
-    color: #5e3122;
-    font-size: 3rem;
-    line-height: 1;
-    letter-spacing: -.07em;
-}
-
-.metric span { font-size: .8rem; }
+.scan-surface::before { content: ""; width: .35rem; height: .35rem; background: var(--lime); align-self: center; }
 
 .audit { background: #e5e3f8; color: var(--blue-dark); }
 

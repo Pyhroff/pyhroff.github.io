@@ -27,10 +27,10 @@
 <body>
 <h1>PRAISING HARRIS RATNAM</h1>
 <div class="role">Applied AI Engineering &middot; Python, LLM Evaluation &amp; Agent Reliability</div>
-<div class="contact">9597691821 &nbsp;|&nbsp; <a href="mailto:praisingharris@gmail.com">praisingharris@gmail.com</a> &nbsp;|&nbsp; <a href="https://github.com/Pyhroff">github.com/Pyhroff</a> &nbsp;|&nbsp; <a href="https://pyhroff.github.io">pyhroff.github.io</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/praising-harris-8a3320330">LinkedIn</a></div>
+<div class="contact">9597691821 &nbsp;|&nbsp; <a href="mailto:praisingharris@gmail.com">praisingharris@gmail.com</a> &nbsp;|&nbsp; <a href="https://github.com/Pyhroff">github.com/Pyhroff</a> &nbsp;|&nbsp; <a href="https://pyhroff.github.io">pyhroff.github.io</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/praising-harris/">LinkedIn</a></div>
 
 <h2>Summary</h2>
-<p>Computer science undergraduate working on tool-using LLM systems, evaluation, and AI security. Eight merged upstream pull requests across FastMCP, LiteLLM, SQLGlot, and SQLFluff.</p>
+<p>Computer science undergraduate working on AI security and applied AI in Python. Published aisec-suite and contributed eight merged upstream pull requests across FastMCP, LiteLLM, SQLGlot, and SQLFluff.</p>
 
 <h2>Education</h2>
 <div class="head"><span><b>Indian Institute of Information Technology, Kottayam</b> &mdash; B.Tech Computer Science &amp; Engineering (Cybersecurity)</span><span class="r">2024 &ndash; 2028 (expected) &nbsp;|&nbsp; CGPA 7.9</span></div>
@@ -48,17 +48,17 @@
 </ul></div>
 
 <h2>Selected projects</h2>
+<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/aisec-suite">aisec-suite</a></b> &mdash; Python scanner for AI agent inputs</span><span class="r"><a href="https://pypi.org/project/aisec-suite/">PyPI v0.12.0</a> &middot; <a href="https://pyhroff.github.io/build-notes/#aisec-suite">Evaluation</a></span></div>
+<ul>
+<li>Unified static checks for MCP tool metadata, agent memory files, and RAG documents with SARIF output for CI. Reported 14% recall on each of two external tool-metadata benchmarks (68/485 and 12/86).</li>
+<li>In a companion <a href="https://github.com/Pyhroff/mcp-scan-study/blob/master/REPORT.md">mcpaudit study</a>, a scope-rule revision cut the review queue from 40 to 22 flags on a fresh labeled sample while keeping all 16 accurate flags.</li>
+</ul></div>
+
 <div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/osiris">OSIRIS</a></b> &mdash; Python assistant runtime</span><span class="r"><a href="https://github.com/Pyhroff/osiris/blob/main/benchmarks/FINDINGS.md">Benchmark</a></span></div>
 <ul><li>Eight model provider adapters, failover, scoped tools, and embedding memory. On one CPU-only machine, a native Ollama adapter reduced one plain-generation comparison from about 100 s to 10 s. The tool-calling measurement was separate.</li></ul></div>
 
 <div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/lucid-housing-ai">Lucid</a></b> &mdash; housing-support team project</span><span class="r"><a href="https://github.com/Pyhroff/lucid-housing-ai/blob/main/eval/EVAL_RESULTS.md">Evaluation</a></span></div>
 <ul><li>Contributed <a href="https://github.com/Pyhroff/lucid-housing-ai/pull/6">missing household-size handling</a> and <a href="https://github.com/Pyhroff/lucid-housing-ai/pull/13">counterfactual hint fixes</a>, with decision logic regression tests. The team evaluated three intake fields on 23 synthetic scenarios and reported 91% extraction accuracy.</li></ul></div>
-
-<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/aisec-suite">aisec-suite</a> and <a href="https://github.com/Pyhroff/mcp-scan-study/blob/master/REPORT.md">MCP scan study</a></b> &mdash; AI security evaluation</span><span class="r"><a href="https://pypi.org/project/aisec-suite/">PyPI</a></span></div>
-<ul>
-<li>Evaluated MCP scanner findings on 90 initial and 45 fresh repositories. On the fresh labeled sample, scope precision rose from 16/40 to 16/22 after revising the rule.</li>
-<li>Reported 14% recall on each of two external tool-metadata benchmarks. The published evaluation documents the detector's limits and comparison with baselines.</li>
-</ul></div>
 
 <div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/cloud-agent-radar">Cloud Agent Radar</a></b> &mdash; AWS workload and trace observability</span></div>
 <ul><li>Matched eight of nine locally recorded CloudTrail-format events to application spans by request ID in a Moto lab with a live model.</li></ul></div>

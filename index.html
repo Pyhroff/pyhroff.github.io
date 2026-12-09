@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f4ec">
     <title>Praising Harris Ratnam | Student &amp; Developer</title>
-    <meta name="description" content="Praising Harris Ratnam is a computer science student at IIIT Kottayam. Projects and notes on Python, AI assistants, evaluation, and security.">
+    <meta name="description" content="Praising Harris Ratnam is a computer science student at IIIT Kottayam. Home of aisec-suite, a Python toolkit for AI agent security, and notes on applied AI and evaluation.">
     <meta property="og:title" content="Praising Harris Ratnam | Student &amp; Developer">
-    <meta property="og:description" content="Projects and notes on Python, AI assistants, evaluation, and security. IIIT Kottayam, class of 2028.">
+    <meta property="og:description" content="Home of aisec-suite, a Python toolkit for AI agent security, and notes on applied AI and evaluation. IIIT Kottayam, class of 2028.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pyhroff.github.io/">
     <meta property="og:image" content="https://pyhroff.github.io/assets/og/og-home.png">
@@ -43,7 +43,7 @@
             <div class="hero-copy">
                 <p class="eyebrow"><span class="kicker-rule" aria-hidden="true"></span> Student at IIIT Kottayam</p>
                 <h1 id="name">Praising Harris <em>Ratnam</em></h1>
-                <p class="intro">I’m studying computer science and cybersecurity. I build AI assistants in Python and test what happens when a model picks the wrong tool, a call gets stuck, or the input is incomplete.</p>
+                <p class="intro">I’m studying computer science and cybersecurity. My main project is <a href="#aisec-suite">aisec-suite</a>, a Python toolkit for checking what AI agents read. I also build assistants and measure how they behave when tools or models fail.</p>
                 <div class="hero-links">
                     <a class="button" href="#systems">See my work <span aria-hidden="true">↓</span></a>
                     <a class="text-link" href="resume.pdf">View résumé <span aria-hidden="true">↗</span></a>
@@ -57,24 +57,25 @@
                 </div>
 
                 <div class="lab-tabs" role="tablist" aria-label="Choose a project" hidden>
-                    <button id="tab-lucid" type="button" role="tab" aria-controls="panel-lucid" aria-selected="true">Lucid</button>
+                    <button id="tab-aisec" type="button" role="tab" aria-controls="panel-aisec" aria-selected="true">aisec-suite</button>
                     <button id="tab-osiris" type="button" role="tab" aria-controls="panel-osiris" aria-selected="false" tabindex="-1">OSIRIS</button>
                     <button id="tab-mcp" type="button" role="tab" aria-controls="panel-mcp" aria-selected="false" tabindex="-1">mcpaudit</button>
                 </div>
 
-                <section id="panel-lucid" class="lab-panel" role="tabpanel" aria-label="Lucid Housing AI" tabindex="0">
-                    <p class="lab-meta"><span>Lucid Housing AI</span> <span>Example intake</span></p>
-                    <h3>What if a field is missing?</h3>
-                    <div class="lab-toggle" role="group" aria-label="Household size" data-demo="lucid" hidden>
-                        <button type="button" data-option="missing" aria-pressed="true">Missing</button>
-                        <button type="button" data-option="known" aria-pressed="false">Provided</button>
+                <section id="panel-aisec" class="lab-panel" role="tabpanel" aria-label="aisec-suite" tabindex="0">
+                    <p class="lab-meta"><span>aisec-suite</span> <span>Tool-metadata evaluation</span></p>
+                    <h3>How well did the scanner generalize?</h3>
+                    <div class="lab-toggle" role="group" aria-label="Benchmark dataset" data-demo="aisec" hidden>
+                        <button type="button" data-option="mcptox" aria-pressed="true">MCPTox</button>
+                        <button type="button" data-option="poisonbench" aria-pressed="false">Poison-Bench</button>
+                        <button type="button" data-option="holdout" aria-pressed="false">Own holdout</button>
                     </div>
                     <div class="lab-result" data-result aria-live="polite" aria-atomic="true">
-                        <p class="lab-input" id="lucid-input">Household size · unknown</p>
-                        <p class="lab-output" id="lucid-output">Ask a follow-up</p>
-                        <p id="lucid-detail">“How many people live in your household?”</p>
+                        <p class="lab-input" id="aisec-input">MCPTox · 0.05% FP (2 / 3,974 tools) · 53.7% holdout</p>
+                        <p class="lab-output" id="aisec-output">14.0% external recall · 0.05% FP</p>
+                        <p id="aisec-detail">68 of 485 independently authored attacks flagged (doc-phrased payloads bypass static rules).</p>
                     </div>
-                    <a class="lab-source" href="https://github.com/Pyhroff/lucid-housing-ai/pull/6">See the rule change <span aria-hidden="true">↗</span></a>
+                    <a class="lab-source" href="build-notes/#aisec-suite">How I evaluated aisec-suite <span aria-hidden="true">↗</span></a>
                 </section>
 
                 <section id="panel-osiris" class="lab-panel" role="tabpanel" aria-label="OSIRIS" tabindex="0" hidden>
@@ -119,6 +120,25 @@
             </div>
 
             <div class="project-grid">
+                <article class="project" id="aisec-suite">
+                    <div class="project-visual flagship">
+                        <p class="visual-label">What the suite checks</p>
+                        <div class="scan-surface">MCP tool metadata</div>
+                        <div class="scan-surface">Agent memory files</div>
+                        <div class="scan-surface">RAG documents</div>
+                    </div>
+                    <div class="project-copy">
+                        <p class="project-type">Flagship project · Published on PyPI</p>
+                        <h3>aisec-suite</h3>
+                        <p>A Python CLI for reviewing the inputs AI agents read. It consolidates static findings in CI, with published evaluations that show how much the detector misses on independent benchmarks.</p>
+                        <ul class="project-links">
+                            <li><a href="aisec-walkthrough/">Watch the CLI walkthrough (34s) <span aria-hidden="true">↗</span></a></li>
+                            <li><a href="build-notes/#aisec-suite">Read the benchmark <span aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://pypi.org/project/aisec-suite/">Install from PyPI <span aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://github.com/Pyhroff/aisec-suite">Code <span aria-hidden="true">↗</span></a></li>
+                        </ul>
+                    </div>
+                </article>
                 <article class="project">
                     <div class="project-visual latency">
                         <p class="visual-label">Correct tool and arguments</p>
@@ -133,23 +153,6 @@
                         <ul class="project-links">
                             <li><a href="https://github.com/Pyhroff/osiris/blob/main/benchmarks/FINDINGS.md">Benchmark <span aria-hidden="true">↗</span></a></li>
                             <li><a href="https://github.com/Pyhroff/osiris">Code <span aria-hidden="true">↗</span></a></li>
-                        </ul>
-                    </div>
-                </article>
-                <article class="project">
-                    <div class="project-visual lucid">
-                        <p class="visual-label">Team intake evaluation</p>
-                        <p class="metric"><strong>91%</strong><span>all three tracked fields correct</span></p>
-                        <p class="visual-foot">23 synthetic scenarios</p>
-                    </div>
-                    <div class="project-copy">
-                        <p class="project-type">Applied AI · Team hackathon</p>
-                        <h3>Lucid Housing AI</h3>
-                        <p>A model collects housing assistance details and a rules engine checks eligibility. I contributed fixes for missing household size and misleading income-change hints.</p>
-                        <ul class="project-links">
-                            <li><a href="https://github.com/Pyhroff/lucid-housing-ai/pull/6">Intake fix <span aria-hidden="true">↗</span></a></li>
-                            <li><a href="https://github.com/Pyhroff/lucid-housing-ai/pull/13">Hint fix <span aria-hidden="true">↗</span></a></li>
-                            <li><a href="https://github.com/Pyhroff/lucid-housing-ai/blob/main/eval/EVAL_RESULTS.md">Team eval <span aria-hidden="true">↗</span></a></li>
                         </ul>
                     </div>
                 </article>
@@ -179,7 +182,7 @@
                 <summary>More projects <span aria-hidden="true">+</span></summary>
                 <ul class="archive-list">
                     <li><div><a href="https://github.com/Pyhroff/cloud-agent-radar">Cloud Agent Radar</a><p>AWS workload discovery and audit-to-trace correlation. Tested in a local Moto lab.</p></div><a href="https://github.com/Pyhroff/cloud-agent-radar#reproduce-and-inspect-the-evidence">Evidence ↗</a></li>
-                    <li><div><a href="https://github.com/Pyhroff/aisec-suite">aisec-suite</a><p>Static scans for AI application inputs. The detector reached 14% recall on two external metadata benchmarks.</p></div><a href="https://github.com/Pyhroff/aisec-suite/blob/master/docs/STUDY.md">Evaluation ↗</a></li>
+                    <li><div><a href="https://github.com/Pyhroff/lucid-housing-ai">Lucid Housing AI</a><p>Team hackathon project. I contributed fixes for missing household size and misleading eligibility hints.</p></div><a href="build-notes/#lucid">Build note ↗</a></li>
                     <li><div><a href="https://github.com/Pyhroff/soc-parallax">SOC Parallax</a><p>Detection pipeline with per-entity baselines and risk scores for Windows event logs.</p></div><a href="https://github.com/Pyhroff/soc-parallax/blob/master/docs/EVALUATION.md">Evaluation ↗</a></li>
                     <li><div><a href="https://github.com/Pyhroff/PhantomGrid">PhantomGrid</a><p>Team hackathon project on behavioral authentication. Evaluated on 300 synthetic sessions.</p></div><a href="https://github.com/Pyhroff/PhantomGrid/blob/master/benchmark_results.md">Benchmark ↗</a></li>
                     <li><div><a href="https://github.com/Pyhroff/loopcheck">loopcheck</a><p>A CLI to find duplicate and redundant calls in agent traces.</p></div></li>
@@ -240,7 +243,6 @@
             <div>
                 <h2 id="about-title">A bit about me<span>.</span></h2>
                 <p>I’m doing a B.Tech in CSE (Cybersecurity) at IIIT Kottayam and expect to graduate in 2028. I’m drawn to applied AI work where I can build something small, test it against realistic inputs, and write down what still breaks.</p>
-                <p>I use AI coding assistants extensively in my projects. The diffs and evaluations above show the specific changes and what the tests measured.</p>
             </div>
             <div id="resume" class="contact" aria-labelledby="contact">
                 <h2 id="contact">Say hello.</h2>

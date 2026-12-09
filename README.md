@@ -2,7 +2,7 @@
 
 Source of my portfolio site, served by GitHub Pages at <https://pyhroff.github.io>.
 
-The static homepage uses `index.html` and `assets/portfolio.css`. The project walkthroughs use `assets/walkthroughs.js` to display synthetic examples and published benchmark results. The homepage links to build notes, a résumé, selected work, articles, and browser tools.
+The static homepage uses `index.html` and `assets/portfolio.css`. The project walkthroughs use `assets/walkthroughs.js` to display published benchmark and validation results. The homepage links to build notes, a résumé, selected work, articles, and browser tools.
 
 ## Run locally
 

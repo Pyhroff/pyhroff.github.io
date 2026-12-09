@@ -37,16 +37,21 @@ tabs.addEventListener("keydown", (event) => {
 });
 
 const demonstrations = {
-    lucid: {
-        missing: {
-            "lucid-input": "Household size · unknown",
-            "lucid-output": "Ask a follow-up",
-            "lucid-detail": "“How many people live in your household?”",
+    aisec: {
+        mcptox: {
+            "aisec-input": "MCPTox · 0.05% FP (2 / 3,974 tools) · 53.7% holdout",
+            "aisec-output": "14.0% external recall · 0.05% FP",
+            "aisec-detail": "68 of 485 independently authored attacks flagged (doc-phrased payloads bypass static rules).",
         },
-        known: {
-            "lucid-input": "Household size · provided",
-            "lucid-output": "Check the rules",
-            "lucid-detail": "The engine has this input and can continue checking eligibility.",
+        poisonbench: {
+            "aisec-input": "MCP-Poison-Bench · 0.05% FP (2 / 3,974 tools) · 53.7% holdout",
+            "aisec-output": "14.0% external recall · 0.05% FP",
+            "aisec-detail": "12 of 86 metadata payloads flagged (doc-phrased payloads bypass static rules).",
+        },
+        holdout: {
+            "aisec-input": "Self-authored holdout · 0.05% FP (2 / 3,974 tools)",
+            "aisec-output": "53.7% holdout recall · 0.05% FP",
+            "aisec-detail": "29 of 54 cases flagged at medium severity or above.",
         },
     },
     osiris: {
