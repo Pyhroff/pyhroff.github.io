@@ -1,0 +1,3 @@
+# Vendored from mcpaudit and checked by hash in test_checker.py: keep the committed bytes on every platform.
+mcpaudit/** -text
+config_vectors.json -text

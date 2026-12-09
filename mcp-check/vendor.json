@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/Pyhroff/mcpaudit",
+  "commit": "49b13a53e52ee2fbecdece3ab5224419635c14d0",
+  "sha256": {
+    "mcpaudit/__init__.py": "b425276a640de3cfd8288f3876d8e2549238705e20ca973c9ca76f5c09e163f1",
+    "mcpaudit/config.py": "f11ea40bbaf3b182072dba9fe06364dfa3f59df5da7877d5b6120c78bd9b4023",
+    "mcpaudit/findings.py": "44abd2f36252058c48f8c96ca9f95f7ce16ac8844b8cb05d420a144cc4ce712c",
+    "config_vectors.json": "c15be06e27c9ee30cd39d14439b1bd82a5ee95d7e5b9f9eaccba820c74c09604"
+  }
+}

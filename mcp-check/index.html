@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://registry.npmjs.org https://pypi.org; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Check your MCP config | Praising Harris Ratnam</title>
+<meta name="description" content="Paste the MCP server config from Claude Desktop, Claude Code, Cursor, VS Code, Windsurf or Gemini CLI and check it for unpinned packages, plain-text secrets, look-alike packages and risky options. Runs in your browser; nothing is uploaded.">
+<meta property="og:title" content="Check your MCP config">
+<meta property="og:description" content="Finds unpinned server packages, plain-text secrets, look-alike packages and risky options in an MCP client config. Runs in your browser with mcpaudit's own checker.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyhroff.github.io/mcp-check/">
+<meta property="og:image" content="https://pyhroff.github.io/assets/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Praising Harris Ratnam: AI security and AI engineering.">
+<meta property="og:site_name" content="Praising Harris Ratnam">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pyhroff.github.io/mcp-check/">
+<link rel="alternate" type="application/rss+xml" title="Praising Harris Ratnam: writing" href="https://pyhroff.github.io/feed.xml">
+<style>
+  :root {
+    --bg: #0B0F17; --surface: #111827; --raised: #1E293B; --line: #1F2937; --line2: #374151;
+    --text: #F3F4F6; --muted: #9CA3AF; --cyan: #06B6D4; --green: #34D399; --amber: #FBBF24; --red: #F87171;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--cyan); }
+  code, pre, textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  code { font-size: .92em; overflow-wrap: anywhere; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header.top { border-bottom: 1px solid var(--line); background: rgba(11,15,23,.97); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); position: sticky; top: 0; z-index: 5; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; gap: 12px; }
+  header.top a { text-decoration: none; font-size: 14px; }
+  .brand { color: var(--text); font-weight: 700; font-family: ui-monospace, monospace; }
+  .brand span { color: var(--cyan); }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.2; margin: 32px 0 8px; }
+  h2 { font-size: 1.05rem; margin: 18px 0 8px; }
+  .lead { color: var(--muted); max-width: 70ch; margin: 0 0 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .notice { border-left: 3px solid var(--cyan); font-size: 15px; }
+  .notice p { margin: 0 0 6px; } .notice p:last-child { margin: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; align-items: center; }
+  .chip, .btn { background: var(--raised); color: var(--text); border: 1px solid var(--line2); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .btn { border-radius: 8px; }
+  .btn.primary { background: #0b2a33; border-color: var(--cyan); }
+  .chip:hover, .btn:hover { border-color: var(--cyan); }
+  .chip[aria-pressed="true"] { border-color: var(--cyan); background: #0b2a33; }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  @media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  label.h, .h { display: block; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
+  @media (min-width: 560px) { .controls { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+  select { width: 100%; background: #0d121d; color: var(--text); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 15px; }
+  .where { color: var(--muted); font-size: 13px; margin: 6px 0 0; overflow-wrap: anywhere; }
+  textarea { width: 100%; min-height: 380px; background: #0d121d; color: var(--text); border: 1px solid var(--line2); border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.5; resize: vertical; tab-size: 2; }
+  textarea.drop { border-color: var(--cyan); }
+  textarea:focus-visible, select:focus-visible, .chip:focus-visible, .btn:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+  .check input { margin-top: 4px; accent-color: var(--cyan); }
+  .note { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  .status { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  .status.err { color: var(--red); }
+  .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line2); border-top-color: var(--cyan); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -1px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  .summary { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 6px; }
+  .sev { display: inline-block; font-weight: 700; font-size: 12px; letter-spacing: .04em; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; border: 1px solid; white-space: nowrap; }
+  .sev.critical { background: #450a0a; color: #fecaca; border-color: #b91c1c; }
+  .sev.high { background: #3b1414; color: var(--red); border-color: #7f1d1d; }
+  .sev.medium { background: #3a2a0b; color: var(--amber); border-color: #854d0e; }
+  .sev.low { background: #172033; color: #93c5fd; border-color: #1e3a8a; }
+  .sev.ok { background: #0d2f23; color: var(--green); border-color: #14532d; }
+  .finding { border-top: 1px solid var(--line); padding: 12px 0; }
+  .finding:first-of-type { border-top: 0; }
+  .finding h3 { font-size: 15px; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .finding .rule { font-family: ui-monospace, monospace; color: var(--muted); font-weight: 400; font-size: 13px; }
+  .finding .meta { color: var(--muted); font-size: 13px; margin: 4px 0 6px; }
+  .finding p { margin: 4px 0; font-size: 14px; overflow-wrap: anywhere; }
+  .finding .fix { color: #cbd5e1; }
+  .finding .fix strong { color: var(--green); font-weight: 600; }
+  .servers { font-size: 13px; color: var(--muted); margin: 4px 0 10px; overflow-wrap: anywhere; }
+  .pin { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .pin p { font-size: 14px; margin: 4px 0; overflow-wrap: anywhere; }
+  .pin ul { margin: 6px 0; padding-left: 18px; font-size: 14px; }
+  .pin li { overflow-wrap: anywhere; }
+  .muted { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  details { margin-top: 20px; }
+  summary { cursor: pointer; color: var(--text); font-weight: 600; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  footer { color: var(--muted); font-size: 14px; padding: 28px 0 48px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span>&gt;_</span> Pyhroff</a>
+    <a href="../">← Back to portfolio</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Check your MCP config</h1>
+  <p class="lead">Paste the file where your AI client lists its MCP servers. This page runs the config checker from
+    <a href="https://github.com/Pyhroff/mcpaudit">mcpaudit</a> in your browser and lists unpinned packages,
+    secrets saved in plain text, look-alike package names and risky options, each with the line and a fix.</p>
+
+  <div class="card notice" role="note">
+    <p><strong>Your config stays in this tab.</strong> Python runs here through <a href="https://pyodide.org">Pyodide</a>.
+      The page's Content-Security-Policy lets it contact only jsDelivr (to load Pyodide) and, if you press
+      <em>Look up current versions</em>, the npm and PyPI registries, which are sent package names and nothing else.
+      Secrets the checker finds are shown masked.</p>
+    <p>Prefer a terminal? <code>pipx run --spec pyhroff-mcpaudit mcpaudit config</code> finds and checks every client
+      config on your machine, and <code>--pin --write</code> fixes the versions in place.</p>
+  </div>
+
+  <div class="row" id="examples" role="group" aria-label="Examples"><span class="h" style="margin:0">Examples</span></div>
+
+  <div class="grid">
+    <section aria-labelledby="in-h">
+      <div class="controls">
+        <div>
+          <label class="h" for="kind">Which file is this? <span class="muted" style="text-transform:none;letter-spacing:0">(optional)</span></label>
+          <select id="kind" aria-describedby="where">
+            <option value="claude-desktop">Claude Desktop</option>
+            <option value="claude-code">Claude Code</option>
+            <option value="cursor">Cursor</option>
+            <option value="vscode">VS Code</option>
+            <option value="cline">Cline</option>
+            <option value="windsurf">Windsurf</option>
+            <option value="antigravity">Antigravity</option>
+            <option value="gemini">Gemini CLI</option>
+            <option value="other" selected>Not sure / other</option>
+          </select>
+        </div>
+        <div>
+          <input type="file" id="file" class="sr" accept=".json,.jsonc,application/json">
+          <button type="button" class="btn" id="open">Open a file…</button>
+        </div>
+      </div>
+      <p class="where" id="where"></p>
+      <label class="h" id="in-h" for="input" style="margin-top:12px">Config (JSON or JSONC)</label>
+      <textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="note status"></textarea>
+      <label class="check"><input type="checkbox" id="committed"> <span>This file is in a git repository (a plain-text secret then counts as critical: it may already be pushed).</span></label>
+      <p class="note" id="note"></p>
+      <p class="status" id="status" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span>Loading Python in your browser (about 10 MB, cached after the first visit)…</p>
+      <noscript><p class="status err">This page needs JavaScript. Without it, use the command line: <code>pipx run --spec pyhroff-mcpaudit mcpaudit config</code>.</p></noscript>
+    </section>
+
+    <section aria-labelledby="out-h" class="card">
+      <h2 id="out-h" style="margin-top:0">Result</h2>
+      <div id="result" aria-live="polite"><p class="muted">Choose an example, paste a config, or open a file.</p></div>
+    </section>
+  </div>
+
+  <details>
+    <summary>What it checks</summary>
+    <table>
+      <thead><tr><th>Rule</th><th>Finds</th></tr></thead>
+      <tbody>
+        <tr><td><code>MCP101</code></td><td>A server package or image without an exact version (npx, uvx, pipx, pnpm/yarn, docker), so every start runs whatever was published last.</td></tr>
+        <tr><td><code>MCP102</code></td><td>Tokens, keys and passwords written into the file: in <code>env</code>, headers, arguments or URLs. Critical when the file is in a git repository.</td></tr>
+        <tr><td><code>MCP103</code></td><td>A whole drive or home folder passed to a server.</td></tr>
+        <tr><td><code>MCP104</code></td><td>A remote server reached over plain <code>http://</code>.</td></tr>
+        <tr><td><code>MCP105</code></td><td>A package name one or two characters away from an official MCP server, or a copy of one under another scope.</td></tr>
+        <tr><td><code>MCP106</code></td><td>A start command that downloads a script and pipes it into a shell.</td></tr>
+        <tr><td><code>MCP107</code></td><td>Containers given host-level access: <code>--privileged</code>, the Docker socket, host network or PID namespace, added capabilities, the root or home folder.</td></tr>
+        <tr><td><code>MCP108</code></td><td>Tools approved without asking (<code>trust</code>, <code>autoApprove</code>, <code>alwaysAllow</code>).</td></tr>
+      </tbody>
+    </table>
+    <p class="note">It reads <code>mcpServers</code>, VS Code's <code>servers</code> and <code>mcp.servers</code>, and the per-project
+      servers in <code>~/.claude.json</code>. A clean result covers the configuration only: what a server's tools say is checked by
+      <code>mcpaudit scan</code>, and <code>mcpaudit lock</code> notices when a server's tools change.</p>
+  </details>
+
+  <footer>
+    <p>The checker is <a href="https://github.com/Pyhroff/mcpaudit/blob/master/mcpaudit/config.py"><code>mcpaudit/config.py</code></a>
+      (standard library only), copied unmodified into <a href="mcpaudit/config.py"><code>mcp-check/mcpaudit/</code></a>; the copy's commit is in
+      <a href="vendor.json"><code>vendor.json</code></a>. The page and the command line run the same code and the same shared test cases.
+      Input is limited to 500,000 characters.</p>
+    <p>Python is loaded from the jsDelivr CDN (Pyodide 0.27.7). If it cannot load, use the command line instead.</p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

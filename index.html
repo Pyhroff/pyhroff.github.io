@@ -1,386 +1,267 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Praising Harris Ratnam (@Pyhroff) | AI Security & AI Engineering</title>
-    <meta name="description" content="AI security and AI engineering, in Python, with a cybersecurity backbone. B.Tech CSE (Cybersecurity), IIIT Kottayam, 2028. Builds and measures scanners for AI-agent inputs. 7 upstream PRs merged in SQLGlot, SQLFluff, LiteLLM and FastMCP; 4 packages on PyPI.">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="Praising Harris Ratnam (@Pyhroff): AI Security & AI Engineering">
-    <meta property="og:description" content="Static scanners for MCP tool metadata, agent memory and RAG documents, measured on 135 public repos. 7 merged upstream PRs, 13 open. Open to internships (May-Jul 2027) and full-time roles from 2028.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ec">
+    <title>Praising Harris Ratnam | Student &amp; Developer</title>
+    <meta name="description" content="Praising Harris Ratnam is a computer science student at IIIT Kottayam. Projects and notes on Python, AI assistants, evaluation, and security.">
+    <meta property="og:title" content="Praising Harris Ratnam | Student &amp; Developer">
+    <meta property="og:description" content="Projects and notes on Python, AI assistants, evaluation, and security. IIIT Kottayam, class of 2028.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://pyhroff.github.io">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: '#0B0F17',
-                        surface: '#111827',
-                        surfaceRaised: '#1E293B',
-                        borderSubtle: '#1F2937',
-                        borderAccent: '#374151',
-                        primaryCyan: '#06B6D4',
-                        primaryHover: '#0891B2',
-                        successGreen: '#10B981',
-                        warningAmber: '#F59E0B',
-                        dangerCrimson: '#EF4444',
-                        accentPurple: '#8B5CF6'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #0B0F17;
-            color: #F9FAFB;
-            font-family: 'Inter', sans-serif;
-        }
-        .glow-cyan:hover {
-            box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.4);
-        }
-        .glow-purple:hover {
-            box-shadow: 0 0 25px -5px rgba(139, 92, 246, 0.4);
-        }
-        .code-box {
-            background-color: #0d121d;
-            border: 1px solid #1F2937;
-        }
-    </style>
+    <meta property="og:url" content="https://pyhroff.github.io/">
+    <meta property="og:image" content="https://pyhroff.github.io/assets/og/og-home.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Praising Harris Ratnam. Computer science student at IIIT Kottayam. Python, applied AI and security.">
+    <meta property="og:site_name" content="Praising Harris Ratnam">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://pyhroff.github.io/">
+    <link rel="alternate" type="application/rss+xml" title="Praising Harris Ratnam: writing" href="https://pyhroff.github.io/feed.xml">
+    <link rel="stylesheet" href="assets/portfolio.css">
+    <script src="assets/walkthroughs.js" defer></script>
 </head>
-<body class="bg-obsidian text-gray-100 antialiased selection:bg-cyan-500 selection:text-black">
-
-    <!-- Sticky Navigation -->
-    <nav class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/90 border-b border-borderSubtle">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <a href="#" class="text-xl font-bold font-mono text-white flex items-center gap-2">
-                    <span class="text-primaryCyan">&gt;_</span> Pyhroff
-                </a>
-                <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono bg-cyan-950/80 text-cyan-400 border border-cyan-800/60">AI Security &amp; AI Engineering</span>
-            </div>
-            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-400">
-                <a href="#systems" class="hover:text-primaryCyan transition-colors">Projects</a>
-                <a href="#upstream" class="hover:text-primaryCyan transition-colors">Upstream PRs</a>
-                <a href="playground/" class="hover:text-primaryCyan transition-colors">Playground</a>
-                <a href="#writing" class="hover:text-primaryCyan transition-colors">Writing</a>
-                <a href="#resume" class="hover:text-primaryCyan transition-colors">Resume</a>
-                <a href="#contact" class="px-4 py-1.5 rounded-lg bg-primaryCyan/10 text-primaryCyan border border-primaryCyan/30 hover:bg-primaryCyan hover:text-black transition-all">Get in Touch</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero -->
-    <section class="relative pt-16 pb-20 overflow-hidden border-b border-borderSubtle">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(6,182,212,0.15),rgba(255,255,255,0))]"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-surfaceRaised border border-borderAccent text-xs font-mono text-cyan-300 mb-6">
-                <span>🎓 IIIT Kottayam · B.Tech CSE (Cybersecurity) '28</span>
-                <span>•</span>
-                <span class="text-cyan-400">Open to internships (May-Jul 2027) · full-time from 2028</span>
-            </div>
-
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-4xl leading-tight">
-                Scanners for the inputs <span class="text-transparent bg-clip-text bg-gradient-to-r from-primaryCyan to-blue-500">AI agents trust</span>, measured on real repositories
-            </h1>
-
-            <p class="mt-6 text-lg sm:text-xl text-gray-400 max-w-3xl leading-relaxed">
-                I am an AI security and AI engineer who works in Python, with a cybersecurity backbone. I build static scanners for MCP tool metadata, agent memory files and RAG documents, test them on public code, and publish what they miss. I also build the agent systems themselves, such as a multi-provider assistant runtime. And I fix bugs upstream in <span class="text-cyan-400">SQLGlot</span>, <span class="text-cyan-400">SQLFluff</span>, <span class="text-cyan-400">LiteLLM</span>, <span class="text-cyan-400">CrewAI</span>, <span class="text-cyan-400">FastMCP</span>, <span class="text-cyan-400">PennyLane</span> and <span class="text-cyan-400">Qualtran</span>.
-            </p>
-
-            <div class="mt-10 grid grid-cols-2 md:grid-cols-5 gap-4 max-w-4xl">
-                <div class="p-4 rounded-xl bg-surface border border-borderSubtle">
-                    <div class="text-2xl font-bold font-mono text-emerald-400">7</div>
-                    <div class="text-xs text-gray-400 mt-1">Upstream PRs merged</div>
-                </div>
-                <div class="p-4 rounded-xl bg-surface border border-borderSubtle">
-                    <div class="text-2xl font-bold font-mono text-primaryCyan">13</div>
-                    <div class="text-xs text-gray-400 mt-1">Upstream PRs open, in review</div>
-                </div>
-                <div class="p-4 rounded-xl bg-surface border border-borderSubtle">
-                    <div class="text-2xl font-bold font-mono text-purple-400">4</div>
-                    <div class="text-xs text-gray-400 mt-1">Security packages on PyPI</div>
-                </div>
-                <div class="p-4 rounded-xl bg-surface border border-borderSubtle">
-                    <div class="text-2xl font-bold font-mono text-cyan-400">135</div>
-                    <div class="text-xs text-gray-400 mt-1">Public MCP repos hand-studied</div>
-                </div>
-                <div class="p-4 rounded-xl bg-surface border border-borderSubtle">
-                    <div class="text-2xl font-bold font-mono text-amber-400">Top 2%</div>
-                    <div class="text-xs text-gray-400 mt-1"><a href="https://tryhackme.com/p/Pyhroff" target="_blank" rel="noopener" class="underline">TryHackMe</a> global</div>
-                </div>
-            </div>
-
-            <div class="mt-10 flex flex-wrap gap-4">
-                <a href="resume.pdf" class="px-6 py-3 rounded-lg bg-primaryCyan text-black font-semibold hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-950">Download resume (PDF)</a>
-                <a href="playground/" class="px-6 py-3 rounded-lg bg-surfaceRaised border border-borderAccent text-white font-medium hover:border-gray-500 transition-all">Try the detector in your browser</a>
-                <a href="https://github.com/Pyhroff" target="_blank" rel="noopener" class="px-6 py-3 rounded-lg bg-surfaceRaised border border-borderAccent text-white font-medium hover:border-gray-500 transition-all">GitHub (@Pyhroff)</a>
-                <a href="https://pypi.org/user/Pyhroff/" target="_blank" rel="noopener" class="px-6 py-3 rounded-lg bg-surfaceRaised border border-borderAccent text-white font-medium hover:border-gray-500 transition-all">PyPI packages</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="systems" class="py-20 border-b border-borderSubtle">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-12">
-                <span class="text-xs font-mono text-primaryCyan uppercase tracking-widest">Projects</span>
-                <h2 class="text-3xl font-bold text-white mt-2">What I've built</h2>
-                <p class="text-gray-400 mt-2">Every project below is a public repo, and every number links back to its README or study.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="p-6 rounded-xl bg-surface border border-borderSubtle hover:border-cyan-500/50 transition-all glow-cyan flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-1 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">AI Security · CI Gate</span>
-                            <a href="https://github.com/Pyhroff/aisec-suite" target="_blank" rel="noopener" class="text-gray-400 hover:text-white" aria-label="aisec-suite on GitHub">↗</a>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">aisec-suite</h3>
-                        <p class="text-sm text-gray-400 mt-2">Unified security suite and CI gate for AI agents: static scanners for agent inputs (<code>aisec scan</code>), runtime provenance guards for MCP servers (<code>aisec guard-mcp</code>), and adaptive multi-turn red-teaming against LLM targets (<code>aisec redteam</code>) with model-driven attacker support. Its structural tool-poisoning detector catches 53.7% of my own held-out attacks but 14.0% of attacks written by others (MCPTox and MCP-Poison-Bench), with no false positives on 362 real tools. Reachability check follows tool calls into Godot and Unity plugins, and the runtime guard stops 56.9% of AgentDojo attacks at 22.7% utility cost.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-borderSubtle flex items-center justify-between gap-3 text-xs font-mono text-gray-400">
-                        <span>Python · SARIF · GitHub Actions</span>
-                        <span class="text-cyan-400 text-right">PyPI 0.11.0</span>
-                    </div>
-                </div>
-
-                <div class="p-6 rounded-xl bg-surface border border-borderSubtle hover:border-cyan-500/50 transition-all glow-cyan flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-1 rounded text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-800">Empirical Study</span>
-                            <a href="https://github.com/Pyhroff/mcp-scan-study" target="_blank" rel="noopener" class="text-gray-400 hover:text-white" aria-label="MCP scan study + mcpaudit on GitHub">↗</a>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">MCP scan study + mcpaudit</h3>
-                        <p class="text-sm text-gray-400 mt-2">Hand-labelled scan of 135 public MCP-server repos. No real tool poisoning found. mcpaudit's scope rule was right 37.5% of the time, so I rewrote it. On a blind-labelled fresh corpus of 45 repos, precision went from 40% to 72.7% (16/22) and all true findings were kept.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-borderSubtle flex items-center justify-between gap-3 text-xs font-mono text-gray-400">
-                        <span>Static analysis · Wilson CIs</span>
-                        <span class="text-emerald-400 text-right">pyhroff-mcpaudit 0.9.0</span>
-                    </div>
-                </div>
-
-                <div class="p-6 rounded-xl bg-surface border border-borderSubtle hover:border-cyan-500/50 transition-all glow-cyan flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-1 rounded text-xs font-mono bg-purple-950 text-purple-300 border border-purple-800">Agent Memory & RAG</span>
-                            <a href="https://github.com/Pyhroff/memsentry" target="_blank" rel="noopener" class="text-gray-400 hover:text-white" aria-label="memsentry · ragsentry on GitHub">↗</a>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">memsentry · ragsentry</h3>
-                        <p class="text-sm text-gray-400 mt-2">Static scanners for injected instructions in agent memory/context files (<code>CLAUDE.md</code>, <code>.cursorrules</code>) and RAG source documents. Tested once on attacks written by others (BIPIA, InjecAgent): both catch the stock phrase "ignore all previous instructions" but only 0–3% of attacks written without it, no better than a naive regex. The READMEs say so.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-borderSubtle flex items-center justify-between gap-3 text-xs font-mono text-gray-400">
-                        <span>Python · static analysis</span>
-                        <span class="text-purple-400 text-right">PyPI memsentry 1.3.0 · pyhroff-ragsentry 1.2.0</span>
-                    </div>
-                </div>
-
-                <div class="p-6 rounded-xl bg-surface border border-borderSubtle hover:border-cyan-500/50 transition-all glow-cyan flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-1 rounded text-xs font-mono bg-amber-950 text-amber-300 border border-amber-800">Detection Engineering</span>
-                            <a href="https://github.com/Pyhroff/soc-parallax" target="_blank" rel="noopener" class="text-gray-400 hover:text-white" aria-label="SOC Parallax on GitHub">↗</a>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">SOC Parallax</h3>
-                        <p class="text-sm text-gray-400 mt-2">Behavioural detection platform: per-entity baselines, an attributable risk score and MITRE ATT&amp;CK mapping from a versioned rulebook. On 278 real EVTX attack samples, 29.5% reach medium severity or higher (27.3% held-out), and nothing reaches high on held-out benign data.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-borderSubtle flex items-center justify-between gap-3 text-xs font-mono text-gray-400">
-                        <span>FastAPI · Neo4j · Next.js</span>
-                        <span class="text-amber-400 text-right">278 EVTX samples</span>
-                    </div>
-                </div>
-
-                <div class="p-6 rounded-xl bg-surface border border-borderSubtle hover:border-cyan-500/50 transition-all glow-cyan flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-1 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">Agentic AI</span>
-                            <a href="https://github.com/Pyhroff/osiris" target="_blank" rel="noopener" class="text-gray-400 hover:text-white" aria-label="OSIRIS on GitHub">↗</a>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">OSIRIS</h3>
-                        <p class="text-sm text-gray-400 mt-2">Model-agnostic personal assistant runtime I use daily: 8 LLM providers behind one router with failover, 9 tool-scoped agents and embedding memory. Traced a local-model slowdown to Ollama's thinking mode and fixed it in a native adapter (about 100 s to 10 s per call, measured live).</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-borderSubtle flex items-center justify-between gap-3 text-xs font-mono text-gray-400">
-                        <span>Python · SQLite · embeddings</span>
-                        <span class="text-cyan-400 text-right">daily use</span>
-                    </div>
-                </div>
-
-                <div class="p-6 rounded-xl bg-surface border border-borderSubtle hover:border-cyan-500/50 transition-all glow-cyan flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-1 rounded text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-800">Agent Observability</span>
-                            <a href="https://github.com/Pyhroff/loopcheck" target="_blank" rel="noopener" class="text-gray-400 hover:text-white" aria-label="loopcheck on GitHub">↗</a>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">loopcheck</h3>
-                        <p class="text-sm text-gray-400 mt-2">Waste auditor for hand-rolled agent tool-calling loops: duplicate calls, thrashing and semantically redundant calls, with regression comparison and fleet reports.</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-borderSubtle flex items-center justify-between gap-3 text-xs font-mono text-gray-400">
-                        <span>Python · CLI</span>
-                        <span class="text-emerald-400 text-right">install from source</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Upstream -->
-    <section id="upstream" class="py-20 border-b border-borderSubtle bg-surface/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-10">
-                <span class="text-xs font-mono text-primaryCyan uppercase tracking-widest">Open Source</span>
-                <h2 class="text-3xl font-bold text-white mt-2">Upstream pull requests</h2>
-                <p class="text-gray-400 mt-2">7 merged, 13 open and in review (plus 2 drafts). Statuses checked 13 Nov 2026; click through for the live state.</p>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm border border-borderSubtle rounded-xl overflow-hidden">
-                    <thead class="bg-surfaceRaised font-mono text-xs text-gray-400 uppercase">
-                        <tr>
-                            <th class="py-3 px-4">Project</th>
-                            <th class="py-3 px-4">PR</th>
-                            <th class="py-3 px-4">What it changes</th>
-                            <th class="py-3 px-4">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-borderSubtle">
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">tobymao / SQLGlot</td>
-                            <td class="py-3 px-4 font-mono text-emerald-400 whitespace-nowrap"><a href="https://github.com/tobymao/sqlglot/pull/8780" target="_blank" rel="noopener" class="underline">#8780</a></td>
-                            <td class="py-3 px-4 text-gray-300">Copy the <code>DataType</code> node for each cast in <code>Parser._replace_lambda</code>, so no AST node ends up with two parents. Released in v30.25.0.</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-800">Merged</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">PrefectHQ / FastMCP</td>
-                            <td class="py-3 px-4 font-mono text-emerald-400 whitespace-nowrap"><a href="https://github.com/PrefectHQ/fastmcp/pull/6063" target="_blank" rel="noopener" class="underline">#6063</a></td>
-                            <td class="py-3 px-4 text-gray-300">Add <code>wall_clock_timeout_secs</code> and <code>max_external_calls</code> to the Monty sandbox provider, because host callbacks weren't counted against the sandbox time limit.</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-800">Merged</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">sqlfluff / SQLFluff</td>
-                            <td class="py-3 px-4 font-mono text-emerald-400 whitespace-nowrap"><a href="https://github.com/sqlfluff/sqlfluff/pull/8901" target="_blank" rel="noopener" class="underline">#8901</a></td>
-                            <td class="py-3 px-4 text-gray-300">Remove the unsupported <code>FLUSH</code> statement from the Apache Doris grammar (it was inherited from MySQL). Reworked after maintainer review; released in 4.5.0.</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-800">Merged</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">sqlfluff / SQLFluff</td>
-                            <td class="py-3 px-4 font-mono text-emerald-400 whitespace-nowrap"><a href="https://github.com/sqlfluff/sqlfluff/pull/8902" target="_blank" rel="noopener" class="underline">#8902</a></td>
-                            <td class="py-3 px-4 text-gray-300">Same fix for the StarRocks grammar. Released in 4.5.0.</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-800">Merged</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">sqlfluff / SQLFluff</td>
-                            <td class="py-3 px-4 font-mono text-emerald-400 whitespace-nowrap"><a href="https://github.com/sqlfluff/sqlfluff/pull/8899" target="_blank" rel="noopener" class="underline">#8899</a>, <a href="https://github.com/sqlfluff/sqlfluff/pull/9059" target="_blank" rel="noopener" class="underline">#9059</a></td>
-                            <td class="py-3 px-4 text-gray-300">Use <code>CommaSegment</code> in the StarRocks fixed-range partition grammar (#8899) and support MySQL <code>SET ROLE</code> statements (#9059).</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-800">Merged</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">BerriAI / LiteLLM</td>
-                            <td class="py-3 px-4 font-mono text-emerald-400 whitespace-nowrap"><a href="https://github.com/BerriAI/litellm/pull/47091" target="_blank" rel="noopener" class="underline">#47091</a></td>
-                            <td class="py-3 px-4 text-gray-300">Wrap a string <code>stop</code> into a one-element list for Cohere <code>stop_sequences</code>, which the Cohere API rejected as a plain string.</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-800">Merged</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">BerriAI / LiteLLM</td>
-                            <td class="py-3 px-4 font-mono text-cyan-400 whitespace-nowrap"><a href="https://github.com/BerriAI/litellm/pull/47105" target="_blank" rel="noopener" class="underline">#47105</a></td>
-                            <td class="py-3 px-4 text-gray-300">Authorization fix: keys and teams with access groups but <code>models: []</code> were allowed every model. Access groups are now enforced up front and fail closed (issue #46951). Related: #47107, and drafts #47311 (budget authorization), #47312 (scope MCP access groups to the caller).</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">Open, in review</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">sqlfluff / SQLFluff</td>
-                            <td class="py-3 px-4 font-mono text-cyan-400 whitespace-nowrap"><a href="https://github.com/sqlfluff/sqlfluff/pull/8900" target="_blank" rel="noopener" class="underline">#8900</a>, <a href="https://github.com/sqlfluff/sqlfluff/pull/9058" target="_blank" rel="noopener" class="underline">#9058</a></td>
-                            <td class="py-3 px-4 text-gray-300"><code>FORMATS</code> / <code>POLICIES</code> unreserved keywords for the ANSI access-schema grammar (#8900, approved by a maintainer) and preserving table quoting and segment type in <code>RF03</code> (#9058).</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">Open, in review</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">crewAIInc / CrewAI</td>
-                            <td class="py-3 px-4 font-mono text-cyan-400 whitespace-nowrap"><a href="https://github.com/crewAIInc/crewAI/pull/8240" target="_blank" rel="noopener" class="underline">#8240</a></td>
-                            <td class="py-3 px-4 text-gray-300">Follow <code>nextCursor</code> pagination in MCP <code>list_tools</code>, <code>list_prompts</code> and the tool resolver. Also #8242, #8244, #8245.</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">Open, in review</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">graphql-python / Graphene</td>
-                            <td class="py-3 px-4 font-mono text-cyan-400 whitespace-nowrap"><a href="https://github.com/graphql-python/graphene/pull/1610" target="_blank" rel="noopener" class="underline">#1610</a></td>
-                            <td class="py-3 px-4 text-gray-300">Allow <code>Connection.Meta.node</code> to be a lazy reference (import string, function or <code>partial</code>), resolved on first use via <code>get_type</code>.</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">Open, in review</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">PennyLaneAI / PennyLane</td>
-                            <td class="py-3 px-4 font-mono text-cyan-400 whitespace-nowrap"><a href="https://github.com/PennyLaneAI/pennylane/pull/10391" target="_blank" rel="noopener" class="underline">#10391</a></td>
-                            <td class="py-3 px-4 text-gray-300">Fix <code>Evolution</code> pytree leaves and <code>bind_new_parameters</code> when the base operator is parametric.</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">Open, in review</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">quantumlib / Qualtran</td>
-                            <td class="py-3 px-4 font-mono text-cyan-400 whitespace-nowrap"><a href="https://github.com/quantumlib/Qualtran/pull/1986" target="_blank" rel="noopener" class="underline">#1986</a></td>
-                            <td class="py-3 px-4 text-gray-300">Fix the CNOT count in <code>Add.build_call_graph</code> for registers of unequal bit size. Also #1988 (<code>MeasureX.as_cirq_op</code>).</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">Open, in review</span></td>
-                        </tr>
-                        <tr class="hover:bg-surfaceRaised/50 align-top">
-                            <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">data-privacy-stack / Presidio</td>
-                            <td class="py-3 px-4 font-mono text-cyan-400 whitespace-nowrap"><a href="https://github.com/data-privacy-stack/presidio/pull/2418" target="_blank" rel="noopener" class="underline">#2418</a></td>
-                            <td class="py-3 px-4 text-gray-300">Docs: correct the container port in the source-build install instructions.</td>
-                            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">Open, in review</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- Writing -->
-    <section id="writing" class="py-20 border-b border-borderSubtle">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <span class="text-xs font-mono text-primaryCyan uppercase tracking-widest">Writing</span>
-            <h2 class="text-3xl font-bold text-white mt-2">Research notes</h2>
-            <a href="blog/static-scanners-miss-mcp-tool-poisoning.html" class="block mt-8 p-6 rounded-xl bg-surface border border-borderSubtle hover:border-cyan-500/50 transition-all glow-cyan">
-                <div class="text-xs font-mono text-gray-400">November 5, 2026 · AI security</div>
-                <h3 class="text-xl font-bold text-white mt-2">Static scanners miss most MCP tool poisoning</h3>
-                <p class="text-sm text-gray-400 mt-2">My detector catches 53.7% of the attacks I wrote, 14% of attacks written by other researchers, and none of the 74 phrased as ordinary documentation. A pre-registered learned classifier did not close the gap.</p>
-                <span class="inline-block mt-4 text-sm text-primaryCyan">Read the note →</span>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="frame topbar">
+            <a class="wordmark" href="#top">
+                <span class="monogram" aria-hidden="true">PH</span>
+                <span>@pyhroff</span>
             </a>
+            <nav aria-label="Main">
+                <a href="#systems">Work</a>
+                <a href="#writing">Writing</a>
+                <a href="#about">About</a>
+                <a class="cv-link" href="resume.pdf">Résumé <span aria-hidden="true">↗</span></a>
+            </nav>
         </div>
-    </section>
+    </header>
 
-    <!-- Resume -->
-    <section id="resume" class="py-20 border-b border-borderSubtle">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="text-xs font-mono text-primaryCyan uppercase tracking-widest">Resume</span>
-            <h2 class="text-3xl font-bold text-white mt-2">One page, every number sourced</h2>
-            <p class="text-gray-400 mt-3 max-w-2xl mx-auto">AI security and AI engineering, in Python. Updated November 2026.</p>
-            <a href="resume.pdf" class="inline-block mt-8 px-6 py-3 rounded-lg bg-primaryCyan text-black font-semibold hover:bg-cyan-400 transition-all">Download resume (PDF)</a>
-        </div>
-    </section>
+    <main id="main" class="frame" tabindex="-1">
+        <section class="hero" aria-labelledby="name">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="kicker-rule" aria-hidden="true"></span> Student at IIIT Kottayam</p>
+                <h1 id="name">Praising Harris <em>Ratnam</em></h1>
+                <p class="intro">I’m studying computer science and cybersecurity. I build AI assistants in Python and test what happens when a model picks the wrong tool, a call gets stuck, or the input is incomplete.</p>
+                <div class="hero-links">
+                    <a class="button" href="#systems">See my work <span aria-hidden="true">↓</span></a>
+                    <a class="text-link" href="resume.pdf">View résumé <span aria-hidden="true">↗</span></a>
+                </div>
 
-    <!-- Contact -->
-    <section id="contact" class="py-20 border-b border-borderSubtle bg-surface/50">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="text-xs font-mono text-primaryCyan uppercase tracking-widest">Contact</span>
-            <h2 class="text-3xl font-bold text-white mt-2">Open to internships and 2028 full-time roles</h2>
-            <p class="text-gray-400 mt-3 max-w-2xl mx-auto">AI security, AI engineering and security tooling roles in Python: internships May–July 2027, full-time from 2028. India or remote.</p>
-            <div class="mt-8 flex flex-wrap justify-center gap-4">
-                <a href="mailto:praisingharris@gmail.com" class="px-6 py-3 rounded-lg bg-primaryCyan text-black font-semibold hover:bg-cyan-400 transition-all">Email: praisingharris@gmail.com</a>
-                <a href="https://www.linkedin.com/in/praising-harris-8a3320330" target="_blank" rel="noopener" class="px-6 py-3 rounded-lg bg-surfaceRaised border border-borderAccent text-white font-medium hover:border-gray-500 transition-all">LinkedIn</a>
             </div>
-        </div>
-    </section>
+            <aside class="workbench" id="walkthroughs" aria-labelledby="walkthrough-title">
+                <div class="lab-header">
+                    <h2 id="walkthrough-title">Project walkthroughs</h2>
+                    <a href="build-notes/">Build notes <span aria-hidden="true">↗</span></a>
+                </div>
 
-    <footer class="py-8 bg-obsidian text-center text-xs text-gray-500 font-mono">
-        <div class="max-w-7xl mx-auto px-4">
-            <p>© 2026 Praising Y Harris Ratnam (@Pyhroff)</p>
-        </div>
+                <div class="lab-tabs" role="tablist" aria-label="Choose a project" hidden>
+                    <button id="tab-lucid" type="button" role="tab" aria-controls="panel-lucid" aria-selected="true">Lucid</button>
+                    <button id="tab-osiris" type="button" role="tab" aria-controls="panel-osiris" aria-selected="false" tabindex="-1">OSIRIS</button>
+                    <button id="tab-mcp" type="button" role="tab" aria-controls="panel-mcp" aria-selected="false" tabindex="-1">mcpaudit</button>
+                </div>
+
+                <section id="panel-lucid" class="lab-panel" role="tabpanel" aria-label="Lucid Housing AI" tabindex="0">
+                    <p class="lab-meta"><span>Lucid Housing AI</span> <span>Example intake</span></p>
+                    <h3>What if a field is missing?</h3>
+                    <div class="lab-toggle" role="group" aria-label="Household size" data-demo="lucid" hidden>
+                        <button type="button" data-option="missing" aria-pressed="true">Missing</button>
+                        <button type="button" data-option="known" aria-pressed="false">Provided</button>
+                    </div>
+                    <div class="lab-result" data-result aria-live="polite" aria-atomic="true">
+                        <p class="lab-input" id="lucid-input">Household size · unknown</p>
+                        <p class="lab-output" id="lucid-output">Ask a follow-up</p>
+                        <p id="lucid-detail">“How many people live in your household?”</p>
+                    </div>
+                    <a class="lab-source" href="https://github.com/Pyhroff/lucid-housing-ai/pull/6">See the rule change <span aria-hidden="true">↗</span></a>
+                </section>
+
+                <section id="panel-osiris" class="lab-panel" role="tabpanel" aria-label="OSIRIS" tabindex="0" hidden>
+                    <p class="lab-meta"><span>OSIRIS</span> <span>CPU-only benchmark</span></p>
+                    <h3>How much time did the adapter save?</h3>
+                    <div class="lab-toggle" role="group" aria-label="Benchmark task" data-demo="osiris" hidden>
+                        <button type="button" data-option="plain" aria-pressed="true">Plain response</button>
+                        <button type="button" data-option="tool" aria-pressed="false">Tool call</button>
+                    </div>
+                    <div class="lab-result" data-result aria-live="polite" aria-atomic="true">
+                        <p class="lab-input" id="osiris-input">One qwen3 plain-generation comparison</p>
+                        <p class="lab-output lab-numbers"><span id="osiris-before">~100 s</span> <span class="lab-arrow">→</span> <span id="osiris-after">~10 s</span></p>
+                        <p id="osiris-detail">Same answer in the benchmark, using Ollama’s native API.</p>
+                    </div>
+                    <a class="lab-source" href="https://github.com/Pyhroff/osiris/blob/main/benchmarks/FINDINGS.md">Read the benchmark <span aria-hidden="true">↗</span></a>
+                </section>
+
+                <section id="panel-mcp" class="lab-panel" role="tabpanel" aria-label="mcpaudit" tabindex="0" hidden>
+                    <p class="lab-meta"><span>mcpaudit</span> <span>40 labeled flags</span></p>
+                    <h3>What did the rule filter out?</h3>
+                    <div class="lab-toggle" role="group" aria-label="Scanner rule" data-demo="mcp" hidden>
+                        <button type="button" data-option="original" aria-pressed="true">Original rule</button>
+                        <button type="button" data-option="updated" aria-pressed="false">Updated rule</button>
+                    </div>
+                    <div class="lab-result" data-result aria-live="polite" aria-atomic="true">
+                        <p class="lab-input" id="mcp-input">Review queue · 40 flags</p>
+                        <div class="review-track" aria-hidden="true"><span></span><span id="mcp-other-bar"></span></div>
+                        <p id="mcp-detail">16 accurate flags · 24 other flags</p>
+                    </div>
+                    <a class="lab-source" href="https://github.com/Pyhroff/mcp-scan-study/blob/master/REPORT.md#fresh-sample-validation-of-the-mcpaudit-v07-patch">Read the validation study <span aria-hidden="true">↗</span></a>
+                </section>
+            </aside>
+        </section>
+
+        <section class="section" id="systems" aria-labelledby="work-title">
+            <div class="section-heading">
+                <h2 id="work-title">Selected work<span>.</span></h2>
+                <div class="section-links">
+                    <a class="text-link" href="build-notes/">Build notes <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="selected-work.pdf">Work samples PDF <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+
+            <div class="project-grid">
+                <article class="project">
+                    <div class="project-visual latency">
+                        <p class="visual-label">Correct tool and arguments</p>
+                        <div class="bar-row"><span>qwen3</span><span class="bar bar-qwen" aria-hidden="true"></span><strong>10/10</strong></div>
+                        <div class="bar-row"><span>llama3.2</span><span class="bar bar-llama" aria-hidden="true"></span><strong>7/10</strong></div>
+                        <p class="visual-foot">Local Ollama models · 10 prompts each</p>
+                    </div>
+                    <div class="project-copy">
+                        <p class="project-type">Python · Personal project</p>
+                        <h3>OSIRIS</h3>
+                        <p>A personal assistant that can fall back to another model provider. I compared local models and added an Ollama adapter that sped up one plain-generation test.</p>
+                        <ul class="project-links">
+                            <li><a href="https://github.com/Pyhroff/osiris/blob/main/benchmarks/FINDINGS.md">Benchmark <span aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://github.com/Pyhroff/osiris">Code <span aria-hidden="true">↗</span></a></li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="project">
+                    <div class="project-visual lucid">
+                        <p class="visual-label">Team intake evaluation</p>
+                        <p class="metric"><strong>91%</strong><span>all three tracked fields correct</span></p>
+                        <p class="visual-foot">23 synthetic scenarios</p>
+                    </div>
+                    <div class="project-copy">
+                        <p class="project-type">Applied AI · Team hackathon</p>
+                        <h3>Lucid Housing AI</h3>
+                        <p>A model collects housing assistance details and a rules engine checks eligibility. I contributed fixes for missing household size and misleading income-change hints.</p>
+                        <ul class="project-links">
+                            <li><a href="https://github.com/Pyhroff/lucid-housing-ai/pull/6">Intake fix <span aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://github.com/Pyhroff/lucid-housing-ai/pull/13">Hint fix <span aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://github.com/Pyhroff/lucid-housing-ai/blob/main/eval/EVAL_RESULTS.md">Team eval <span aria-hidden="true">↗</span></a></li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="project">
+                    <div class="project-visual audit">
+                        <p class="visual-label">Config checker · Sample finding</p>
+                        <div class="config-preview">
+                            <code>example-mcp-tool</code>
+                            <p><strong>MCP101</strong> · Unpinned package</p>
+                        </div>
+                        <p class="visual-foot">Static check · Runs in the browser</p>
+                    </div>
+                    <div class="project-copy">
+                        <p class="project-type">AI security · Published on PyPI</p>
+                        <h3>mcpaudit</h3>
+                        <p>A scanner for the tools and configurations AI assistants rely on. A blind-labeled sample from 45 fresh repositories let me compare how much there was to review before and after a rule change.</p>
+                        <ul class="project-links">
+                            <li><a href="mcp-check/">Try the config checker <span aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://github.com/Pyhroff/mcp-scan-study/blob/master/REPORT.md#fresh-sample-validation-of-the-mcpaudit-v07-patch">Study <span aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://pypi.org/project/pyhroff-mcpaudit/">PyPI <span aria-hidden="true">↗</span></a></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <details class="archive">
+                <summary>More projects <span aria-hidden="true">+</span></summary>
+                <ul class="archive-list">
+                    <li><div><a href="https://github.com/Pyhroff/cloud-agent-radar">Cloud Agent Radar</a><p>AWS workload discovery and audit-to-trace correlation. Tested in a local Moto lab.</p></div><a href="https://github.com/Pyhroff/cloud-agent-radar#reproduce-and-inspect-the-evidence">Evidence ↗</a></li>
+                    <li><div><a href="https://github.com/Pyhroff/aisec-suite">aisec-suite</a><p>Static scans for AI application inputs. The detector reached 14% recall on two external metadata benchmarks.</p></div><a href="https://github.com/Pyhroff/aisec-suite/blob/master/docs/STUDY.md">Evaluation ↗</a></li>
+                    <li><div><a href="https://github.com/Pyhroff/soc-parallax">SOC Parallax</a><p>Detection pipeline with per-entity baselines and risk scores for Windows event logs.</p></div><a href="https://github.com/Pyhroff/soc-parallax/blob/master/docs/EVALUATION.md">Evaluation ↗</a></li>
+                    <li><div><a href="https://github.com/Pyhroff/PhantomGrid">PhantomGrid</a><p>Team hackathon project on behavioral authentication. Evaluated on 300 synthetic sessions.</p></div><a href="https://github.com/Pyhroff/PhantomGrid/blob/master/benchmark_results.md">Benchmark ↗</a></li>
+                    <li><div><a href="https://github.com/Pyhroff/loopcheck">loopcheck</a><p>A CLI to find duplicate and redundant calls in agent traces.</p></div></li>
+                    <li><div><a href="https://pyhroff.github.io/churn-intelligence-mlops/">Churn Intelligence</a><p>Compared churn models and served an interpretable logistic-regression baseline.</p></div><a href="https://pyhroff.github.io/churn-intelligence-mlops/model_dashboard.html">Benchmark ↗</a></li>
+                </ul>
+            </details>
+        </section>
+
+        <section class="section split-section" id="upstream" aria-labelledby="upstream-title">
+            <div class="section-aside">
+                <h2 id="upstream-title">Open source<span>.</span></h2>
+                <p>Eight merged upstream pull requests as of <time datetime="2026-12-09">9 December 2026</time>.</p>
+            </div>
+            <ul class="index-list">
+                <li><div><h3>FastMCP</h3><p>Put a wall-clock limit around CodeMode runs, including time spent awaiting tool callbacks.</p></div><a href="https://github.com/PrefectHQ/fastmcp/pull/6063/files" aria-label="FastMCP pull request 6063">#6063 ↗</a></li>
+                <li><div><h3>LiteLLM</h3><p>Normalize a string stop sequence to a list for the Cohere adapters.</p></div><a href="https://github.com/BerriAI/litellm/pull/47091" aria-label="LiteLLM pull request 47091">#47091 ↗</a></li>
+                <li><div><h3>SQLGlot</h3><p>Copy the type node for each cast so lambda parsing doesn’t share mutable AST nodes.</p></div><a href="https://github.com/tobymao/sqlglot/pull/8780" aria-label="SQLGlot pull request 8780">#8780 ↗</a></li>
+                <li><div><h3>SQLFluff</h3><p>Grammar fixes for Doris and StarRocks, ANSI access-schema keywords, and MySQL <code>SET ROLE</code> support.</p></div>
+                    <div class="pr-links">
+                        <a href="https://github.com/sqlfluff/sqlfluff/pull/8899" aria-label="SQLFluff pull request 8899">#8899</a>
+                        <a href="https://github.com/sqlfluff/sqlfluff/pull/8900" aria-label="SQLFluff pull request 8900">#8900</a>
+                        <a href="https://github.com/sqlfluff/sqlfluff/pull/8901" aria-label="SQLFluff pull request 8901">#8901</a>
+                        <a href="https://github.com/sqlfluff/sqlfluff/pull/8902" aria-label="SQLFluff pull request 8902">#8902</a>
+                        <a href="https://github.com/sqlfluff/sqlfluff/pull/9059" aria-label="SQLFluff pull request 9059">#9059</a>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="section split-section writing-section" id="writing" aria-labelledby="writing-title">
+            <div class="section-aside">
+                <h2 id="writing-title">Writing<span>.</span></h2>
+                <a class="text-link" href="feed.xml">RSS feed <span aria-hidden="true">↗</span></a>
+            </div>
+            <ul class="writing-list">
+                <li>
+                    <a href="blog/what-public-mcp-configs-get-wrong.html">
+                        <div><time datetime="2026-12-08">08 Dec 2026</time><h3>What 2,847 public MCP configs get wrong</h3><p>A configuration scan and a manual check of which findings held up.</p></div>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog/how-an-mcp-server-hides-from-a-scanner.html">
+                        <div><time datetime="2026-12-01">01 Dec 2026</time><h3>Five ways an MCP server can hide from a scanner</h3><p>A review of what my scanner missed and how I fixed the gaps I could reproduce.</p></div>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog/static-scanners-miss-mcp-tool-poisoning.html">
+                        <div><time datetime="2026-11-05">05 Nov 2026</time><h3>Static scanners miss most MCP tool poisoning</h3><p>My detector caught 14% on two external datasets. The results explain where it struggled.</p></div>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="section about-section" id="about" aria-labelledby="about-title">
+            <div>
+                <h2 id="about-title">A bit about me<span>.</span></h2>
+                <p>I’m doing a B.Tech in CSE (Cybersecurity) at IIIT Kottayam and expect to graduate in 2028. I’m drawn to applied AI work where I can build something small, test it against realistic inputs, and write down what still breaks.</p>
+                <p>I use AI coding assistants extensively in my projects. The diffs and evaluations above show the specific changes and what the tests measured.</p>
+            </div>
+            <div id="resume" class="contact" aria-labelledby="contact">
+                <h2 id="contact">Say hello.</h2>
+                <a class="contact-email" href="mailto:praisingharris@gmail.com">praisingharris@gmail.com</a>
+                <ul class="contact-links">
+                    <li><a href="resume.pdf">Résumé PDF ↗</a></li>
+                    <li><a href="selected-work.pdf">Work samples ↗</a></li>
+                    <li><a href="https://www.linkedin.com/in/praising-harris/">LinkedIn ↗</a></li>
+                    <li><a href="https://github.com/Pyhroff">GitHub ↗</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="frame footer">
+        <p>© 2026 Praising Harris Ratnam</p>
+        <nav aria-label="Extra links">
+            <a href="playground/">Detector playground</a>
+            <a href="https://pypi.org/user/Pyhroff/">PyPI</a>
+            <a href="#top">Back to top ↑</a>
+        </nav>
     </footer>
 </body>
 </html>

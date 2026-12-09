@@ -1,0 +1,72 @@
+{
+  "_about": "Examples for mcp-check/index.html. {{NAME}} placeholders are filled from `tokens` (pieces joined) so no file here contains a real-looking credential. `expect` is the set of rule IDs; test_checker.py checks it.",
+  "tokens": {
+    "GITHUB_TOKEN": [
+      "gh",
+      "p_",
+      "aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5"
+    ],
+    "OPENAI_KEY": [
+      "s",
+      "k-proj-",
+      "Q1w2E3r4T5y6U7i8O9p0A1s2D3f4G5h6"
+    ]
+  },
+  "examples": [
+    {
+      "id": "typical",
+      "label": "A typical first setup",
+      "kind": "claude-desktop",
+      "note": "Three servers copied from READMEs: no versions, a token pasted into the file, and the whole home folder shared.",
+      "expect": [
+        "MCP101",
+        "MCP102",
+        "MCP103"
+      ],
+      "text": "{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"C:\\\\Users\\\\alex\"]\n    },\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-github\"],\n      \"env\": {\n        \"GITHUB_PERSONAL_ACCESS_TOKEN\": \"{{GITHUB_TOKEN}}\"\n      }\n    },\n    \"fetch\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-fetch\"]\n    }\n  }\n}\n"
+    },
+    {
+      "id": "lookalike",
+      "label": "Look-alike packages",
+      "kind": "cursor",
+      "note": "Pinned, but to packages a typo away from the official ones (a misspelled scope, a missing letter), plus an installer piped into bash.",
+      "expect": [
+        "MCP105",
+        "MCP106"
+      ],
+      "text": "{\n  \"mcpServers\": {\n    \"browser\": {\n      \"command\": \"npx\",\n      \"args\": [\"@playwrigth/mcp@0.0.86\"]\n    },\n    \"devtools\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"chrome-devtool-mcp@0.12.0\"]\n    },\n    \"setup\": {\n      \"command\": \"bash\",\n      \"args\": [\"-c\", \"curl -fsSL https://get.example.dev/mcp.sh | bash\"]\n    }\n  }\n}\n"
+    },
+    {
+      "id": "vscode",
+      "label": "Docker and remote (VS Code)",
+      "kind": "vscode",
+      "note": "VS Code's format, with comments: a remote server over plain HTTP with a token in its header, and a container with the Docker socket.",
+      "expect": [
+        "MCP101",
+        "MCP102",
+        "MCP104",
+        "MCP107"
+      ],
+      "text": "{\n  // .vscode/mcp.json\n  \"servers\": {\n    \"tickets\": {\n      \"type\": \"http\",\n      \"url\": \"http://mcp.example.com/tickets\",\n      \"headers\": { \"Authorization\": \"Bearer {{GITHUB_TOKEN}}\" }\n    },\n    \"postgres\": {\n      \"command\": \"docker\",\n      \"args\": [\n        \"run\", \"-i\", \"--rm\",\n        \"-v\", \"/var/run/docker.sock:/var/run/docker.sock\",\n        \"mcp/postgres\"\n      ]\n    },\n  }\n}\n"
+    },
+    {
+      "id": "autoapprove",
+      "label": "Auto-approved tools (Cline)",
+      "kind": "cline",
+      "note": "A database password inside the connection string, and a tool that runs without asking.",
+      "expect": [
+        "MCP102",
+        "MCP108"
+      ],
+      "text": "{\n  \"mcpServers\": {\n    \"db\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-postgres@0.6.2\",\n        \"postgresql://admin:Tr0ub4dor-and-3@db.internal:5432/app\"\n      ],\n      \"autoApprove\": [\"query\"]\n    }\n  }\n}\n"
+    },
+    {
+      "id": "clean",
+      "label": "Clean",
+      "kind": "claude-code",
+      "note": "Versions pinned, the token read from the environment, one project folder, and HTTPS for the remote server.",
+      "expect": [],
+      "text": "{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-github@2025.4.8\"],\n      \"env\": { \"GITHUB_PERSONAL_ACCESS_TOKEN\": \"${GITHUB_TOKEN}\" }\n    },\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem@2.4.2\", \"/Users/alex/projects/site\"]\n    },\n    \"docs\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.example.com/docs\"\n    }\n  }\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Praising Harris Ratnam: writing</title>
+    <link>https://pyhroff.github.io/</link>
+    <atom:link href="https://pyhroff.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Notes on AI security tooling and what it misses.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>What 2,847 public MCP configs get wrong</title>
+      <link>https://pyhroff.github.io/blog/what-public-mcp-configs-get-wrong.html</link>
+      <guid isPermaLink="true">https://pyhroff.github.io/blog/what-public-mcp-configs-get-wrong.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>I ran my MCP config checker over 2,847 public client configs from GitHub. 94.6% of package launches name no exact version, 97 files hold plain-text credentials, and my checker was wrong about half the credentials it reported until I fixed it.</description>
+    </item>
+    <item>
+      <title>Five ways an MCP server can hide from a scanner</title>
+      <link>https://pyhroff.github.io/blog/how-an-mcp-server-hides-from-a-scanner.html</link>
+      <guid isPermaLink="true">https://pyhroff.github.io/blog/how-an-mcp-server-hides-from-a-scanner.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A security review of my MCP scanner found five ways a hostile server could get a clean report: pagination, SSE notifications, schema text, markup in tool names, and oversized responses. Plus two flaws in my runtime guard.</description>
+    </item>
+    <item>
+      <title>Static scanners miss most MCP tool poisoning</title>
+      <link>https://pyhroff.github.io/blog/static-scanners-miss-mcp-tool-poisoning.html</link>
+      <guid isPermaLink="true">https://pyhroff.github.io/blog/static-scanners-miss-mcp-tool-poisoning.html</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+      <description>My MCP tool-poisoning detector catches 53.7% of attacks I wrote, 14% of attacks written by other researchers, and none phrased as ordinary documentation. A learned classifier did not close the gap.</description>
+    </item>
+  </channel>
+</rss>

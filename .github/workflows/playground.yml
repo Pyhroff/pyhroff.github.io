@@ -1,10 +1,10 @@
-name: Playground tests
+name: Browser tool tests
 
 on:
   push:
     branches: ["main"]
   pull_request:
-    paths: ["playground/**", ".github/workflows/playground.yml"]
+    paths: ["playground/**", "mcp-check/**", ".github/workflows/playground.yml"]
 
 permissions:
   contents: read
@@ -21,4 +21,4 @@ jobs:
           # Match the browser runtime: Pyodide 0.27.x (index.html) bundles Python 3.12.
           python-version: "3.12"
       - run: python -m pip install pytest
-      - run: python -m pytest playground -q
+      - run: python -m pytest playground mcp-check -q

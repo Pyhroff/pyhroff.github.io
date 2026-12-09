@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What 2,847 public MCP configs get wrong | Praising Harris Ratnam</title>
+    <meta name="description" content="I ran my MCP config checker over 2,847 public client configs from GitHub. 94.6% of package launches name no exact version, 97 files hold plain-text credentials, and my checker was wrong about half the credentials it reported until I fixed it.">
+    <meta property="og:title" content="What 2,847 public MCP configs get wrong">
+    <meta property="og:description" content="94.6% of package launches are unpinned, 97 files hold plain-text credentials, three configs run look-alike packages, and half my checker's credential findings were placeholders until 0.11.2.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pyhroff.github.io/blog/what-public-mcp-configs-get-wrong.html">
+    <meta property="og:image" content="https://pyhroff.github.io/og-blog.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:published_time" content="2026-12-08">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://pyhroff.github.io/blog/what-public-mcp-configs-get-wrong.html">
+    <link rel="alternate" type="application/rss+xml" title="Praising Harris Ratnam: writing" href="https://pyhroff.github.io/feed.xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0B0F17; --surface: #111827; --border: #1F2937; --text: #E5E7EB; --muted: #9CA3AF; --cyan: #06B6D4; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.7; font-size: 17px; }
+        nav { border-bottom: 1px solid var(--border); padding: 14px 16px; }
+        nav .wrap { display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: var(--muted); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+        nav a:hover { color: var(--cyan); }
+        .wrap { max-width: 760px; margin: 0 auto; }
+        article { padding: 48px 16px 64px; }
+        .kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--cyan); }
+        h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.2; margin: 8px 0 12px; color: #fff; font-weight: 800; }
+        .byline { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+        .lead { font-size: 19px; color: #fff; border-left: 3px solid var(--cyan); padding-left: 16px; }
+        h2 { color: #fff; font-size: 24px; margin: 44px 0 8px; }
+        p { margin: 14px 0; }
+        a { color: var(--cyan); }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 14px; background: var(--surface); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+        pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+        pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; }
+        ul { padding-left: 22px; }
+        li { margin: 8px 0; }
+        .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--border); border-radius: 8px; }
+        table { border-collapse: collapse; width: 100%; font-size: 15px; }
+        th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        th { background: var(--surface); color: #fff; font-weight: 600; }
+        td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        tr:last-child td { border-bottom: 0; }
+        tr.hl td { color: #fff; font-weight: 600; }
+        .note { color: var(--muted); font-size: 14px; }
+        footer { border-top: 1px solid var(--border); padding: 24px 16px; color: var(--muted); font-size: 13px; font-family: 'JetBrains Mono', monospace; text-align: center; }
+    </style>
+</head>
+<body>
+<nav><div class="wrap"><a href="../index.html">← pyhroff.github.io</a><a href="../index.html#writing">Writing</a></div></nav>
+<article class="wrap">
+    <div class="kicker">AI security · Research note</div>
+    <h1>What 2,847 public MCP configs get wrong</h1>
+    <div class="byline">Praising Harris Ratnam · December 2026</div>
+
+    <p class="lead">Every AI coding client keeps its MCP servers in a small JSON file: which package to run, with which arguments, which keys, and which tools it may use without asking. I collected 2,847 of these files from public GitHub repositories and ran my checker, <a href="https://github.com/Pyhroff/mcpaudit">mcpaudit</a>, over all of them. Of the servers that launch a package, 94.6% name no exact version. 97 files hold a credential in plain text. Three configs run look-alike packages instead of the official ones. And the first version of my checker was wrong about half the credentials it reported, which turned out to be the most useful finding for me.</p>
+
+    <h2>What a config file decides</h2>
+    <p>A typical entry looks like this:</p>
+<pre><code>"github": {
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-github"],
+  "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_..." }
+}</code></pre>
+    <p>When the client starts, it runs that command as you, with your files, your network and that token. The file is a trust decision written in four lines: which code runs, where it comes from, and what it is given. Nobody reviews it the way they review a <code>package.json</code>, yet it does the same job.</p>
+
+    <h2>How I collected them</h2>
+    <p>I used GitHub code search for the config files of seven clients: Claude Code (<code>.mcp.json</code>), Cursor (<code>.cursor/mcp.json</code>), VS Code (<code>.vscode/mcp.json</code>), Claude Desktop (<code>claude_desktop_config.json</code>), Cline (<code>cline_mcp_settings.json</code>), Gemini CLI (<code>.gemini/settings.json</code>) and <code>mcp_config.json</code>, which Windsurf, Antigravity and others use. Search returns at most 1,000 results per query, so each query was split into four file-size ranges. After removing exact duplicates by content hash, 2,847 files were left. 2,846 could be checked, 70 of those were not valid JSON, and 2,510 configured at least one server: 8,272 server entries in total.</p>
+    <p>One file was a merged catalog with 1,721 server entries, a fifth of the whole set. Server-level numbers below are given with and without it. I did not publish the raw files, because some contain credentials. The aggregate results, the labels and the scripts are in the <a href="https://github.com/Pyhroff/mcp-scan-study/tree/master/config-study">study folder</a>.</p>
+
+    <h2>1. Almost nothing is pinned</h2>
+    <p>3,179 servers launch a package or image through <code>npx</code>, <code>uvx</code>, <code>docker run</code> and similar runners. 3,006 of them (94.6%) name no exact version. Without the catalog it is 2,425 of 2,584 (93.8%).</p>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Ecosystem</th><th class="num">Launches</th><th class="num">No exact version</th><th class="num">Share</th></tr></thead>
+        <tbody>
+        <tr><td>npm (<code>npx</code>, <code>bunx</code>, <code>pnpm dlx</code>)</td><td class="num">2,505</td><td class="num">2,381</td><td class="num">95.0%</td></tr>
+        <tr><td>PyPI (<code>uvx</code>, <code>pipx run</code>)</td><td class="num">419</td><td class="num">383</td><td class="num">91.4%</td></tr>
+        <tr><td>Docker / Podman</td><td class="num">257</td><td class="num">243</td><td class="num">94.6%</td></tr>
+        <tr class="hl"><td>All servers that launch a package</td><td class="num">3,179</td><td class="num">3,006</td><td class="num">94.6%</td></tr>
+        </tbody>
+    </table></div>
+    <p>Of the unpinned npm launches, 1,784 give no version at all and 585 ask for <code>@latest</code> explicitly. The most common are official packages: <code>@modelcontextprotocol/server-filesystem</code> (143 servers), <code>@playwright/mcp</code> (139), <code>@upstash/context7-mcp</code> (139) and <code>mcp-remote</code> (138).</p>
+    <p>Without a version, the client runs whatever the registry serves when the package is fetched: on a new machine, after a cache clear, or on every start for <code>@latest</code>. A hijacked maintainer account or a bad release reaches all of these configs with no step where anyone looks at it.</p>
+    <p>Pinning has a cost. <code>mcp-remote</code> had a command-injection bug, <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-6514">CVE-2025-6514</a> (CVSS 9.6), in versions 0.0.5 to 0.1.15. An unpinned config picked up the fix in 0.1.16, but a config pinned to 0.1.15 still has the bug. The point of a pin is not to freeze code forever. It makes an update something you decide to do, ideally with a tool telling you when one is due. <code>mcpaudit config --pin --write</code> writes the current exact versions into the file, so the starting point is at least the code that exists today.</p>
+
+    <h2>2. Credentials in plain text</h2>
+    <p>97 files (3.4% of those checked) contain at least one credential in plain text, across 150 server entries. Most sit in settings with credential names (123 hits). The rest are recognisable formats: 13 JWTs, 4 GitHub tokens, and OpenAI, Stripe, Google, Notion and Perplexity keys. In a hand-checked sample, 16 of 20 of these findings were real-looking secrets rather than placeholders. I did not test whether any of them still work, and I don't publish which repositories they came from.</p>
+    <p>These files are in public repositories, so every one of those credentials should be treated as leaked. Most clients can read the value from the environment instead: <code>${VAR}</code> in Claude Code, <code>${env:VAR}</code> in Cursor, and <code>${input:...}</code> or <code>envFile</code> in VS Code.</p>
+    <p>The other rules found less, and what they found was mostly real:</p>
+    <ul>
+        <li><strong>Tools approved without asking</strong> (<code>autoApprove</code>, <code>alwaysAllow</code>, <code>trust</code>): 103 files. One in the sample set <code>trust: true</code> on a remote server, which approves every tool it has now and any it adds later.</li>
+        <li><strong>Container options that hand over the host</strong>: 11 files. In the sample, most used <code>--network host</code>, one mounted <code>/var/run/docker.sock</code> and one the whole home folder.</li>
+        <li><strong>A whole drive or home folder</strong> given to a filesystem server: 16 files, including <code>C:\</code>.</li>
+        <li><strong>A remote server over plain <code>http://</code></strong>: 14 files.</li>
+    </ul>
+    <p>Counting only high and critical findings, 123 files (4.3%) had at least one. Cline files stood out: 31 of 276 (11%), against 2% to 5% for the other clients. My guess is that Cline keeps this file in the editor's own settings rather than in a project, so a committed copy is more often someone's whole personal setup.</p>
+
+    <h2>3. Two look-alike packages</h2>
+    <p>Two configs run <code>playwright-mcp</code> where the official package is <code>@playwright/mcp</code>, and one runs <code>stripe-mcp</code> where the official one is <code>@stripe/mcp</code>. Both names exist. <code>playwright-mcp</code> is on npm (about 12,000 downloads a week) and on PyPI. <code>stripe-mcp</code> was first published to npm in June 2026 and gets about 23 downloads a week. Neither is published by the owner of the official package.</p>
+    <p>I have no evidence that either is malicious, and I did not analyse their code. The risk is narrower: the config author meant to run Microsoft's or Stripe's server and is running someone else's, with the same token. Unscoped copies of scoped packages are an easy name to squat, which is why mcpaudit reports them.</p>
+
+    <h2>My checker was wrong half the time</h2>
+    <p>The first run, on mcpaudit 0.11.0, crashed on files with URLs such as <code>http://[SERVER_IP]:8080/mcp</code>, because Python's URL parser rejects them. One of those files was the 1,721-entry catalog, so its servers dropped out of the numbers. 0.11.1 splits URLs without raising, and a new test feeds broken URLs, NUL bytes, right-to-left marks and 5,000-character strings into every field.</p>
+    <p>Then I drew a stratified random sample of 63 findings with a fixed seed and labelled each one by hand. Credential values were never printed. I judged them from their length, character classes, entropy and known-format flags. Only 10 of the 20 credential findings were real. The others were things like <code>postgres</code> as a database password, all-caps placeholders such as <code>API_KEY_GOES_HERE</code>, dev passwords in <code>localhost</code> database URLs, and template entries in the catalog. The path and transport rules tripped on stand-ins like <code>/home/user</code>, <code>HA_HOST</code> and <code>http://{server-ip}:{server-port}/sse</code>.</p>
+    <p>0.11.2 treats a value made only of letters in one case as a placeholder, since generated keys and passwords mix in digits, symbols or both cases. It also skips passwords in URLs that point at <code>localhost</code> or at a template host, home folders like <code>/home/user</code> unless that path is your real home, and URLs whose host still has to be filled in. I re-ran the same files and drew a fresh sample with a new seed:</p>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Rule</th><th class="num">0.11.1</th><th class="num">0.11.2</th><th class="num">95% interval</th></tr></thead>
+        <tbody>
+        <tr class="hl"><td>Plain-text credential</td><td class="num">10/20</td><td class="num">16/20</td><td class="num">58% to 92%</td></tr>
+        <tr><td>Whole drive or home folder</td><td class="num">6/8</td><td class="num">8/8</td><td class="num">68% to 100%</td></tr>
+        <tr><td>Plain <code>http://</code></td><td class="num">6/8</td><td class="num">8/8</td><td class="num">68% to 100%</td></tr>
+        <tr><td>Unpinned, look-alike, container, auto-approve</td><td class="num">27/27</td><td class="num">27/27</td><td class="num"></td></tr>
+        </tbody>
+    </table></div>
+    <p class="note">Intervals are Wilson score intervals for the 0.11.2 sample. Rows count findings judged correct out of findings sampled.</p>
+    <p>The change also moved the headline. With 0.11.1, I would have written that 134 files hold credentials. The real number is closer to 97, and likely below it, since a fifth of the sampled credential findings were still false. One was a <a href="https://github.com/getsops/sops">SOPS</a>-encrypted <code>ENC[...]</code> value, which is encrypted by design and easy to skip. The other three were dummy words padded with digits or symbols, which I can't separate from weak real passwords without guessing.</p>
+    <p>Two caveats. First, I designed the 0.11.2 filters from the false positives in this same corpus, so the improvement will likely be smaller on configs they were not built from. Second, labelling findings measures precision, not recall. 0.11.2 stopped reporting 82 credential findings that I have not labelled, and some of them may have been real. Eight findings per rule is also a small sample: 8 of 8 only says the true rate is probably above two thirds.</p>
+
+    <h2>Check your own config</h2>
+    <p>Paste a config into <a href="../mcp-check/">the browser checker</a>. It runs the same code in the page with Pyodide, and nothing is uploaded. Or run it locally, pinned:</p>
+<pre><code>pipx install pyhroff-mcpaudit==0.11.2
+mcpaudit config                 # every client config on this machine
+mcpaudit config --pin --write   # write exact versions into the files</code></pre>
+    <p>For repositories, <code>uses: Pyhroff/mcpaudit@v0.11.2</code> in a GitHub workflow annotates findings on the file and line, and the <code>mcpaudit-config</code> pre-commit hook blocks commits with high findings.</p>
+
+    <h2>Limitations</h2>
+    <ul>
+        <li>GitHub code search ranks by relevance, not at random, and covers only public repositories and default branches. Public repos also over-represent examples and templates.</li>
+        <li>The checks are static. mcpaudit does not start servers, test credentials, or see network-layer protection: one plain-<code>http://</code> finding pointed at a Tailscale address, which is encrypted underneath.</li>
+        <li>Registry details for the look-alike packages are as of 8 December 2026.</li>
+    </ul>
+
+    <h2>Sources and reproduction</h2>
+    <ul>
+        <li><a href="https://github.com/Pyhroff/mcp-scan-study/tree/master/config-study">Study folder</a>: <code>summary.md</code> (all tables), <code>METHOD.md</code> (queries, pipeline counts, seeds, limitations), <code>labels.csv</code> (the 63 hand labels) and the collection and analysis scripts.</li>
+        <li><a href="https://github.com/Pyhroff/mcpaudit">mcpaudit</a>: <a href="https://github.com/Pyhroff/mcpaudit/releases/tag/v0.11.2">0.11.2</a> (<code>pip install pyhroff-mcpaudit==0.11.2</code>), <a href="https://github.com/Pyhroff/mcpaudit/blob/master/CHANGELOG.md">CHANGELOG</a>. The test cases for each false-positive pattern are in <code>tests/data/config_vectors.json</code>, shared with the browser checker.</li>
+        <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-6514">CVE-2025-6514</a>: command injection in <code>mcp-remote</code> 0.0.5 to 0.1.15, fixed in 0.1.16.</li>
+    </ul>
+</article>
+<footer>© 2026 Praising Y Harris Ratnam (@Pyhroff)</footer>
+</body>
+</html>
