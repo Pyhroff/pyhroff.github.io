@@ -1,0 +1,22 @@
+{
+  "dataset_revision": "c103204b9ce28d6bbad859304bf30de72b8ed8fe",
+  "source_file_sha256": {
+    "source_info": "0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b",
+    "response": "e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073"
+  },
+  "original_labels_sha256": "eb4f80b65b262cec76d0e4b87a97787dcefd70a9eef39fc0ba9425f4ecb07217",
+  "cleaning_and_tokenization_sha256": "be80fefc8989bfc68fbabbc872ff58bf4fb0fa3b1a490f61e4560262ff257349",
+  "prior_source_count": 310,
+  "available_unused_official_train_sources": 679,
+  "source_exclusions": {},
+  "quality_exclusions": {
+    "incorrect_refusal": 99,
+    "truncated": 21
+  },
+  "selected_source_count": 679,
+  "evaluated_source_count": 679,
+  "original_source_overlap": 0,
+  "original_question_overlap": 0,
+  "original_evidence_overlap": 0,
+  "decisions_sha256": "a11d3a2f3fb62fade4cdb053c343aceb90ce3f9901fff5292bc4cd421cf0cfc9"
+}

@@ -37,3 +37,7 @@ Link-preview images use `assets/og/card.html` (`?v=home` and `?v=blog`). Render 
 - `mcpaudit/` is an unmodified copy of `config.py`, `findings.py` and `__init__.py`, and `config_vectors.json` is mcpaudit's shared test cases. Refresh all four from a local checkout with `python mcp-check/sync_mcpaudit.py /path/to/mcpaudit`; `vendor.json` records the commit and file hashes.
 - `checker.py` is the adapter the page calls (`analyze` and `pin`); `app.js` is the page script; `examples.json` holds the examples.
 - `python -m pytest mcp-check` runs the shared cases and the examples through the adapter and checks that the vendored files match `vendor.json` (CI runs this).
+
+## RAGTruth numeric grounding check
+
+The [review queue](https://pyhroff.github.io/ragtruth/) includes all saved decisions. See [the reproducibility package](ragtruth/reproduce/README.md) for the original and cleaned scorer, dataset hashes, source-level bootstrap analysis, and automated replay from the pinned public inputs.

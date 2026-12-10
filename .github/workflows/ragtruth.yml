@@ -1,0 +1,28 @@
+name: RAGTruth reproducibility
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["ragtruth/**", ".github/workflows/ragtruth.yml"]
+  pull_request:
+    paths: ["ragtruth/**", ".github/workflows/ragtruth.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Verify public decision metrics
+        run: python -m unittest discover -s ragtruth/reproduce -p "test_*.py"
+      - name: Rebuild from hash-pinned public dataset
+        run: python ragtruth/reproduce/reproduce.py --data "$RUNNER_TEMP/ragtruth-data" --output "$RUNNER_TEMP/ragtruth-output" --download

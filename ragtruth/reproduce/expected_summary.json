@@ -1,0 +1,64 @@
+{
+  "source_count": 679,
+  "responses": 3954,
+  "positives": 1263,
+  "methods": {
+    "original": {
+      "n": 3954,
+      "tp": 608,
+      "fp": 531,
+      "fn": 655,
+      "tn": 2160,
+      "recall": 0.48139350752177357,
+      "false_positive_rate": 0.19732441471571907,
+      "precision": 0.533801580333626,
+      "flag_rate": 0.28806272129489124
+    },
+    "cleaned": {
+      "n": 3954,
+      "tp": 253,
+      "fp": 111,
+      "fn": 1010,
+      "tn": 2580,
+      "recall": 0.20031670625494855,
+      "false_positive_rate": 0.04124860646599777,
+      "precision": 0.695054945054945,
+      "flag_rate": 0.09205867475973697
+    }
+  },
+  "cleaned_minus_original": {
+    "recall": -0.281076801266825,
+    "false_positive_rate": -0.1560758082497213,
+    "precision": 0.16125336472131901
+  },
+  "decisions_changed": {
+    "positive_flags_removed": 355,
+    "positive_flags_added": 0,
+    "clean_flags_removed": 420,
+    "clean_flags_added": 0
+  },
+  "paired_source_bootstrap": {
+    "unit": "source_id",
+    "seed": 20261207,
+    "draws": 2000,
+    "usable_draws": 2000,
+    "levels": [
+      0.025,
+      0.975
+    ],
+    "differences": {
+      "recall": [
+        -0.31117879154078554,
+        -0.25136604369541354
+      ],
+      "false_positive_rate": [
+        -0.17564155373741003,
+        -0.1377442695384151
+      ],
+      "precision": [
+        0.11093570361544385,
+        0.2149217558338318
+      ]
+    }
+  }
+}
