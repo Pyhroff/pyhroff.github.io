@@ -218,6 +218,13 @@ h2 {
 
 h2 span { color: var(--blue); }
 
+.ragtruth-feature {
+    background: #e5e3f8;
+    border-left: .22rem solid var(--blue);
+    margin-bottom: clamp(1.1rem, 2.6vw, 2rem);
+    padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
 .project-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

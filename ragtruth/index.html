@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two numeric verifiers on three real RAGTruth examples and watch the 30-second walkthrough.">
+<title>RAGTruth Review Queue | Praising Harris Ratnam</title>
+<style>
+:root { color-scheme: light; --ink:#202922; --muted:#536158; --paper:#f4f4eb; --card:#fffffa; --line:#d7dccf; --green:#17483b; --gold:#ffe2a1; --rose:#f9dce2; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.55 "Segoe UI",system-ui,sans-serif; }
+main { max-width:1200px; margin:auto; padding:54px 32px 42px; }
+h1,h2 { margin:0; }
+h1 { font:600 clamp(2.55rem,6vw,4.7rem)/.98 Georgia,serif; letter-spacing:-.055em; }
+.intro { color:var(--muted); margin:.85rem 0 1.65rem; }
+.cases { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+button { color:inherit; font:inherit; cursor:pointer; }
+button:focus-visible, summary:focus-visible, input:focus-visible + span, a:focus-visible { outline:3px solid #417963; outline-offset:3px; }
+.case { text-align:left; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 15px; }
+.case strong,.case small { display:block; }
+.case small { color:var(--muted); }
+.case[aria-pressed=true] { background:var(--green); color:white; border-color:var(--green); }
+.case[aria-pressed=true] small { color:#e3f1e8; }
+.toolbar { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin:22px 0 12px; }
+fieldset { margin:0; padding:0; border:0; display:flex; align-items:center; gap:3px; }
+fieldset legend { float:left; margin-right:9px; padding:0; font-size:.88rem; font-weight:650; }
+.mode { position:relative; }
+.mode input { position:absolute; opacity:0; width:1px; height:1px; }
+.mode span { display:block; border:1px solid transparent; border-radius:7px; padding:5px 10px; cursor:pointer; }
+.mode input:checked + span { border-color:var(--line); background:var(--card); font-weight:650; }
+#status { padding:4px 12px; border-radius:20px; background:#dceee4; color:#17483b; font-weight:700; font-size:.87rem; }
+#status.flagged { background:var(--gold); color:#553600; }
+.question { margin:0 0 15px; font-size:1.17rem; }
+.question span { color:var(--muted); font-size:.82rem; margin-right:8px; font-weight:650; }
+.columns { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:14px; min-width:0; overflow:hidden; }
+.panel h2 { padding:13px 19px; border-bottom:1px solid var(--line); font-size:1rem; }
+.content { padding:16px 19px; overflow-wrap:anywhere; }
+details + details { border-top:1px solid var(--line); margin-top:12px; padding-top:10px; }
+details p { margin:8px 0 0; white-space:pre-wrap; }
+summary { cursor:pointer; font-weight:650; }
+#answer { margin:0; white-space:pre-wrap; }
+.trigger { background:var(--gold); color:inherit; border-bottom:2px solid #98610b; }
+.annotation { background:var(--rose); color:inherit; border-bottom:2px solid #a44d63; }
+.trigger.annotation { background:var(--gold); border-bottom:3px double #a44d63; }
+.legend { display:flex; flex-wrap:wrap; column-gap:15px; row-gap:5px; font-size:.83rem; color:var(--muted); margin:16px 0 0; }
+.legend span { padding:0 4px; }
+#explanation { padding:12px 15px; border-left:3px solid var(--green); margin:15px 0 0; background:#e7ece0; }
+.back-link { display:inline-block; margin-bottom:.9rem; }
+.walkthrough { margin-top:25px; }
+video { display:block; width:100%; height:auto; background:#202922; border-radius:8px; }
+footer { color:var(--muted); font-size:.85rem; margin-top:22px; }
+a { color:var(--green); text-underline-offset:2px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media(max-width:650px) {
+  main { padding:30px 15px; }
+  .columns { grid-template-columns:1fr; }
+  .cases { gap:6px; }
+  .case { padding:8px; font-size:.85rem; }
+  .case small { font-size:.69rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="back-link" href="../#ragtruth">Back to portfolio</a>
+    <h1>RAGTruth Review Queue</h1>
+    <p class="intro">Across 3,954 RAGTruth answers, cleanup reduced false alarms from <strong>531 to 111</strong> and lowered recall from <strong>48.1% to 20.0%</strong>. <a href="#walkthrough">Watch the 30-second clip</a>.</p>
+  </header>
+  <nav class="cases" id="cases" aria-label="Validation examples"></nav>
+  <div class="toolbar">
+    <fieldset>
+      <legend>Verifier</legend>
+      <label class="mode"><input type="radio" name="mode" value="original" checked><span>Original</span></label>
+      <label class="mode"><input type="radio" name="mode" value="cleaned"><span>With cleanup</span></label>
+    </fieldset>
+    <output id="status" aria-live="polite"></output>
+  </div>
+  <div id="example" aria-labelledby="question">
+    <h2 class="question" id="question"><span>Question</span><b id="question-text"></b></h2>
+    <div class="columns">
+      <section class="panel" aria-labelledby="source-heading">
+        <h2 id="source-heading">Source evidence</h2>
+        <div class="content" id="source"></div>
+      </section>
+      <section class="panel" aria-labelledby="answer-heading">
+        <h2 id="answer-heading">AI answer</h2>
+        <div class="content">
+          <p id="answer"></p>
+          <div class="legend" aria-label="Highlight legend">
+            <span class="trigger">Verifier trigger</span>
+            <span class="annotation">Human annotation</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p id="explanation"></p>
+  </div>
+  <section class="panel walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
+    <h2 id="walkthrough-title">30-second walkthrough</h2>
+    <div class="content">
+      <video controls playsinline preload="metadata" width="1440" height="900" aria-label="Silent, captioned RAGTruth walkthrough">
+        <source src="walkthrough.mp4" type="video/mp4">
+      </video>
+      <p>Cleanup clears the lemongrass tea false alarm. In the pork sinigang example, it also clears the review flag even though two unsupported instructions remain.</p>
+      <a href="walkthrough.mp4">Open the MP4</a>
+    </div>
+  </section>
+  <footer>RAGTruth validation <span id="answer-id"></span> · <a href="decisions.csv">Saved decisions</a> · <a href="https://aclanthology.org/2024.acl-long.585/">Dataset paper</a> · <a href="RAGTruth-LICENSE.txt">Dataset license</a></footer>
+</main>
+<script id="examples-data" type="application/json">[{"id": "12194", "title": "Lemongrass tea", "outcome": "False alarm removed", "explanation": "The passage supports the tea instructions, including the agave. The original check flags the list marker 5. Cleanup removes that trigger.", "question": "youtube how to make lemon grass tea", "passages": ["passage 1:Place the cut lemon grass sections in a large saucepan. Add 4 cups of water to the pan. Put the saucepan on the stove and turn on the heat to high. When the water boils, turn the heat off. Leave the pan on the burner of the stove. Wait 15 to 20 minutes while the lemon grass sections steep in the hot water.You will be able to smell the aroma of lemon grass tea throughout the house. Hold a strainer over a teacup and pour the hot lemon grass tea through the strainer into the cup. Sweeten the tea by stirring in a little agave syrup if you like.lace the cut lemon grass sections in a large saucepan. Add 4 cups of water to the pan. Put the saucepan on the stove and turn on the heat to high. When the water boils, turn the heat off. Leave the pan on the burner of the stove. Wait 15 to 20 minutes while the lemon grass sections steep in the hot water.", "passage 2:Similar to the above tea recipe with fresh lemongrass leaves, boil a cup of water and keep it ready. Add 2 teaspoons dried leaves (already crushed) in a saucepan. To this, pour boiling water and cover with a lid.Leave this mixture for steeping, at least for 10-15 minutes to get best flavor.ence, you will need lemongrass in large amounts to enjoy a strong flavored tea. Clean fresh lemongrass leaves, and cut them into pieces with a pair of scissors. Add ½ cup lemongrass in a large teapot, and pour 2 cups water over it.", "passage 3:Unlike ginger tea, which runs the risk of tasting harsh, lemongrass tea has a more subtle spice. We're declaring this the winter of lemongrass tea, and we think you should too. Making lemongrass tea is as simple as steeping a few stalks of lemongrass in boiling water for five to 10 minutes.You can sweeten the tea with honey or sugar, which tempers the spicy flavor, and you can serve the drink hot or cold.Use fresh lemongrass, cutting the stalks so that they'll fit in a single mug or inside a teapot if you want to make a couple cups.nlike ginger tea, which runs the risk of tasting harsh, lemongrass tea has a more subtle spice. We're declaring this the winter of lemongrass tea, and we think you should too. Making lemongrass tea is as simple as steeping a few stalks of lemongrass in boiling water for five to 10 minutes."], "answer": "To make lemon grass tea, follow these steps:\n\n1. Place cut lemon grass sections in a large saucepan with 4 cups of water.\n2. Boil the water and then turn it off when it reaches boiling temperature.\n3. Leave the lemon grass sections steeping in the hot water for 15-20 minutes.\n4. Strain the tea through a tea infuser into a cup.\n5. Sweeten with a little agave syrup if desired.", "labels": [], "triggers": {"original": [[329, 330]], "cleaned": []}}, {"id": "17348", "title": "Pork sinigang", "outcome": "Real error missed", "explanation": "Reviewers marked the cabbage and black pepper instructions as unsupported. The original checks the list marker 6. Cleanup removes that trigger and the answer skips review.", "question": "how to cook sinigang na baboy", "passages": ["passage 1:Sinigang Cooking Instructions: Boil sampalok in water until the shell shows cracks. Let cool then peal off the shells and with a strainer, pour samplalok (including water) into a bowl. Gently massage the sampalok meat off the seeds, strain again. In a pot, saut garlic and onion then add the tomatoes. Let simmer for 5 minutes. Add pork and fish sauce then add the rice wash. Bring to a boil then simmer for 15 minutes then add the gabi. Continue to simmer for another 15 minutes or until the pork is tender. Add the horse radish and simmer for 10 minutes then add the string beans, kangkong and sili (for spice-optional). Let boil for 2 minutes.", "passage 2:1 Next add pork, cover, and let it simmer for 3 minutes. 2  Remove scum from the broth and then add onions, tomatoes, siling mahaba, (finger peppers) msg, (vetsin) and the sinigang mix and let cook for 10 minutes.", "passage 3:1 Add eggplant and cook it for an additional 10 minutes after adding the eggplant wait five minutes then add the string beans (sitaw). 2  Finally add the water spinach (Kangkong) and add salt if needed. 3  Let it cook for three more minutes and it’s ready. 4  Serve with rice."], "answer": "Sinigang Na Baboy Recipe:\n\n1. In a pot, sauté garlic and onion until fragrant.\n2. Add diced tomatoes and cook for 5 minutes.\n3. Add sliced pork and fish sauce. Stir well and cook for 10 minutes.\n4. Add rice wash and bring to a boil. Reduce heat to low and let it simmer for 15 minutes.\n5. Add chopped cabbage and cook for an additional 5 minutes.\n6. Season with black pepper and serve hot. Enjoy!", "labels": [[289, 345], [350, 374]], "triggers": {"original": [[347, 348]], "cleaned": []}}, {"id": "13955", "title": "Postage", "outcome": "Real error caught by both", "explanation": "The historical passage lists $0.49 for the first ounce and $0.22 for each additional ounce. The answer charges $0.71 for one ounce, which triggers both checks.", "question": "us mail cost of postage stamp", "passages": ["passage 1:The U.S. Postal Service has announced a postage rate increase for select mail classes and services for 2015. The new postage rates will start on Sunday, April 26, 2015. First Class Letters & Postcards. The cost to send a one ounce First Class Letter will NOT BE INCREASING and will remain $0.49.Additional ounces will cost $0.22, a one cent increase from 2014. Postcard rates will increase by one cent to $0.35, from $0.34 in 2014.If you print postage online or use a postage meter, the “Metered Mail” rate for a one ounce First Class Letter will be increasing by $0.005 to $0.485 from $0.48.irst Class Letters & Postcards – International The cost to send a one ounce First Class Letter to an international destination will increase five cents, to $1.20 from $1.15. Postcard rates will increase by five cents, to $1.20 from $1.15 in 2014.", "passage 2:Summary of the 2015 Postage Rate Increase: 1  First Class Mail Letters (1 oz.) will remain the same at $0.49 when purchased at the Post Office. 2  Each additional ounce will cost $0.22 (up one cent from 2014). First Class Package Service will see an increase of 5.1% in 2015. 2  Commercial Base (online postage) rates will start at $2.04 (1 oz.), up $0.11 compared to 2014. 3  Priority Mail rates are NOT INCREASING in 2015. 4  Commercial Base (online postage) rates will continue to start at $5.05.", "passage 3:The current price of a first class stamp is 49 cents. A domestic first class letter (1 oz.) is 49 cents.The price of each additional ounce is 21 cents. It will cost you 34 cents to send a domestic postcard.he current price of a first class stamp is 49 cents. A domestic first class letter (1 oz.) is 49 cents."], "answer": "Based on the provided passages, the cost of a postage stamp for a domestic First Class Letter (1 oz.) remains unchanged at $0.49. Additionally, the cost of each additional ounce will be $0.22, a one cent increase from 2014. Therefore, the total cost of a First Class Letter with one ounce of weight will be $0.49 + $0.22 = $0.71.", "labels": [[235, 328]], "triggers": {"original": [[324, 328]], "cleaned": [[324, 328]]}}]</script>
+<script>
+"use strict";
+
+const examples = JSON.parse(document.querySelector("#examples-data").textContent);
+const cases = document.querySelector("#cases");
+const source = document.querySelector("#source");
+const answer = document.querySelector("#answer");
+const status = document.querySelector("#status");
+let selected = 0;
+let mode = "original";
+
+function renderAnswer(example) {
+  const triggers = example.triggers[mode];
+  const ranges = [...triggers, ...example.labels];
+  const bounds = [...new Set([0, example.answer.length, ...ranges.flat()])].sort((a, b) => a - b);
+  const parts = document.createDocumentFragment();
+  for (let index = 0; index < bounds.length - 1; index++) {
+    const start = bounds[index];
+    const end = bounds[index + 1];
+    const text = example.answer.slice(start, end);
+    const triggered = triggers.some(([left, right]) => left <= start && right >= end);
+    const annotated = example.labels.some(([left, right]) => left <= start && right >= end);
+    if (!triggered && !annotated) {
+      parts.append(text);
+      continue;
+    }
+    const mark = document.createElement("mark");
+    const description = [triggered && "Verifier trigger", annotated && "Human annotation"].filter(Boolean);
+    if (triggered) mark.classList.add("trigger");
+    if (annotated) mark.classList.add("annotation");
+    mark.title = description.join(" and ");
+    const label = document.createElement("span");
+    label.className = "sr";
+    label.textContent = mark.title + ": ";
+    mark.append(label, text);
+    parts.append(mark);
+  }
+  answer.replaceChildren(parts);
+  status.textContent = triggers.length ? "Sent to review" : "Skipped review";
+  status.classList.toggle("flagged", triggers.length > 0);
+}
+
+function selectExample(index) {
+  selected = index;
+  const example = examples[index];
+  Array.from(cases.children).forEach((button, position) => {
+    button.setAttribute("aria-pressed", String(position === index));
+  });
+  document.querySelector("#question-text").textContent = example.question;
+  document.querySelector("#answer-id").textContent = "· Answer " + example.id;
+  document.querySelector("#explanation").textContent = example.explanation;
+  source.replaceChildren(...example.passages.map((passage, position) => {
+    const details = document.createElement("details");
+    details.open = position === 0;
+    const summary = document.createElement("summary");
+    summary.textContent = "Passage " + (position + 1);
+    const paragraph = document.createElement("p");
+    paragraph.textContent = passage.replace(/^passage \d+:\s*/i, "");
+    details.append(summary, paragraph);
+    return details;
+  }));
+  renderAnswer(example);
+}
+
+examples.forEach((example, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "case";
+  const title = document.createElement("strong");
+  title.textContent = example.title;
+  const outcome = document.createElement("small");
+  outcome.textContent = example.outcome;
+  button.append(title, outcome);
+  button.addEventListener("click", () => selectExample(index));
+  cases.append(button);
+});
+document.querySelectorAll('input[name="mode"]').forEach((input) => {
+  input.addEventListener("change", () => {
+    mode = input.value;
+    renderAnswer(examples[selected]);
+  });
+});
+selectExample(0);
+</script>
+</body>
+</html>
