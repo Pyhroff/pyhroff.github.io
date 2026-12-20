@@ -6,74 +6,75 @@
 <style>
   @page { size: A4; margin: 9mm 12mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 10.15pt; line-height: 1.32; color: #111; }
-  h1 { font-size: 20pt; margin: 0; letter-spacing: .02em; line-height: 1.1; }
-  .role { font-size: 10.8pt; margin: 2px 0 3px; color: #0b5f73; font-weight: 600; }
-  .contact { font-size: 9pt; color: #222; }
+  body { margin: 0; font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 9.7pt; line-height: 1.3; color: #111; }
+  h1 { font-size: 19.5pt; margin: 0; letter-spacing: .02em; line-height: 1.1; }
+  .role { font-size: 10.4pt; margin: 2px 0 3px; color: #0b5f73; font-weight: 600; }
+  .contact { font-size: 8.65pt; color: #222; }
   a { color: #0b5f73; text-decoration: underline; }
   .contact a { text-decoration: none; }
-  h2 { font-size: 9.6pt; text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid #222; margin: 7px 0 2px; padding-bottom: 1px; }
+  h2 { font-size: 9.3pt; text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid #222; margin: 6.5px 0 2.5px; padding-bottom: 1px; }
   p { margin: 0 0 2px; }
   .item { margin: 0 0 4px; }
   .head { display: flex; justify-content: space-between; gap: 10px; }
   .head b { font-weight: 700; }
-  .head span.r { white-space: nowrap; color: #333; }
-  .sub { color: #333; font-style: italic; }
+  .head span.r { white-space: nowrap; color: #333; font-size: 9.2pt; }
   ul { margin: 1px 0 0; padding-left: 14px; }
-  li { margin: 0 0 1px; }
-  .skills p { margin: 0 0 1px; display: grid; grid-template-columns: 85px 1fr; column-gap: 6px; }
+  li { margin: 0 0 1.2px; }
+  code { font-family: "Liberation Mono", Consolas, monospace; font-size: 8.8pt; }
+  .skills p { margin: 0 0 1.2px; display: grid; grid-template-columns: 88px 1fr; column-gap: 6px; }
 </style>
 </head>
 <body>
 <h1>PRAISING HARRIS RATNAM</h1>
-<div class="role">Applied AI Engineering &middot; Python, LLM Evaluation &amp; Agent Reliability</div>
-<div class="contact">9597691821 &nbsp;|&nbsp; <a href="mailto:praisingharris@gmail.com">praisingharris@gmail.com</a> &nbsp;|&nbsp; <a href="https://github.com/Pyhroff">github.com/Pyhroff</a> &nbsp;|&nbsp; <a href="https://pyhroff.github.io">pyhroff.github.io</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/praising-harris/">LinkedIn</a></div>
+<div class="role">Applied AI Engineering &middot; AI Security, LLM Evaluation &amp; Agent Reliability</div>
+<div class="contact">+91 9597691821 &nbsp;|&nbsp; <a href="mailto:praisingharris@gmail.com">praisingharris@gmail.com</a> &nbsp;|&nbsp; <a href="https://github.com/Pyhroff">github.com/Pyhroff</a> &nbsp;|&nbsp; <a href="https://pyhroff.github.io">pyhroff.github.io</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/praising-harris-8a3320330">LinkedIn</a> &nbsp;|&nbsp; <a href="https://tryhackme.com/p/Pyhroff">TryHackMe (Top 2%)</a></div>
 
 <h2>Summary</h2>
-<p>Computer science undergraduate working on AI security and applied AI in Python. Published aisec-suite and contributed eight merged upstream pull requests across FastMCP, LiteLLM, SQLGlot, and SQLFluff.</p>
+<p>Computer science undergraduate (B.Tech CSE Cybersecurity, IIIT Kottayam &rsquo;28) building static and runtime guardrails and empirical evaluation harnesses for LLM agents in Python. Published <code>aisec-suite</code> and <code>loopcheck</code> on PyPI and contributed 8 merged upstream pull requests across FastMCP, LiteLLM, SQLGlot, and SQLFluff.</p>
 
 <h2>Education</h2>
-<div class="head"><span><b>Indian Institute of Information Technology, Kottayam</b> &mdash; B.Tech Computer Science &amp; Engineering (Cybersecurity)</span><span class="r">2024 &ndash; 2028 (expected) &nbsp;|&nbsp; CGPA 7.9</span></div>
+<div class="head"><span><b>IIIT Kottayam</b> (Indian Institute of Information Technology) &mdash; B.Tech CSE (Cybersecurity)</span><span class="r">2024 &ndash; 2028 &nbsp;|&nbsp; CGPA 7.9</span></div>
 
 <h2>Experience</h2>
 <div class="item"><div class="head"><span><b>VAPT Intern (Remote)</b>, Cyberops</span><span class="r">Jul 2026 &ndash; Oct 2026</span></div>
-<ul><li>Completed assigned vulnerability assessment and penetration testing training covering Burp Suite, Nmap and the OWASP Top 10, practised on TryHackMe and HackTheBox machines.</li></ul></div>
+<ul><li>Conducted web and network vulnerability assessments across OWASP Top 10 attack classes using Burp Suite and Nmap, producing reproducible findings and remediation notes across lab, TryHackMe (Top 2%, 177 rooms), and HackTheBox targets.</li></ul></div>
 
 <h2>Open source</h2>
 <div class="item"><div class="head"><span><b>8 merged upstream pull requests</b></span><span class="r"><a href="https://pyhroff.github.io/#upstream">Contribution list</a></span></div>
 <ul>
-<li><b><a href="https://github.com/PrefectHQ/fastmcp/pull/6063">FastMCP #6063</a></b> &mdash; Contributed to the merged optional CodeMode timeout for sandbox execution and host tool waits. The regression tests cover the timeout error and in-flight callback cancellation.</li>
-<li><b><a href="https://github.com/tobymao/sqlglot/pull/8780">SQLGlot #8780</a></b> &mdash; Fixed shared mutable AST nodes during typed lambda rewriting and added an in-place transform regression.</li>
-<li><b><a href="https://github.com/BerriAI/litellm/pull/47091">LiteLLM #47091</a></b> &mdash; Normalized string stop sequences in both Cohere chat adapters. Five additional merged PRs corrected SQLFluff dialect grammar.</li>
+<li><b><a href="https://github.com/PrefectHQ/fastmcp/pull/6063">FastMCP #6063</a></b> &mdash; Contributed to the merged optional CodeMode timeout for sandbox execution and host tool waits, with regression tests covering timeout errors and in-flight callback cancellation.</li>
+<li><b><a href="https://github.com/tobymao/sqlglot/pull/8780">SQLGlot #8780</a></b> &mdash; Fixed shared mutable AST nodes during typed lambda rewriting and added an in-place transform regression test.</li>
+<li><b><a href="https://github.com/BerriAI/litellm/pull/47091">LiteLLM #47091</a></b> &mdash; Normalized string stop sequences in both Cohere chat adapters. Five additional merged PRs corrected SQLFluff dialect grammar (ANSI, StarRocks, Doris, MySQL).</li>
 </ul></div>
 
 <h2>Selected projects</h2>
-<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/aisec-suite">aisec-suite</a></b> &mdash; Python scanner for AI agent inputs</span><span class="r"><a href="https://pypi.org/project/aisec-suite/">PyPI v0.12.0</a> &middot; <a href="https://pyhroff.github.io/build-notes/#aisec-suite">Evaluation</a></span></div>
+<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/aisec-suite">aisec-suite</a> &amp; <a href="https://github.com/Pyhroff/loopcheck">loopcheck</a></b> &mdash; AI agent security &amp; trace-audit CLIs</span><span class="r"><a href="https://pypi.org/project/aisec-suite/">PyPI v0.12.0</a> &middot; <a href="https://pypi.org/project/loopcheck/">loopcheck v0.9.0</a> &middot; <a href="https://pyhroff.github.io/playground/">Playground</a></span></div>
 <ul>
-<li>Unified static checks for MCP tool metadata, agent memory files, and RAG documents with SARIF output for CI. Reported 14% recall on each of two external tool-metadata benchmarks (68/485 and 12/86).</li>
-<li>In a companion <a href="https://github.com/Pyhroff/mcp-scan-study/blob/master/REPORT.md">mcpaudit study</a>, a scope-rule revision cut the review queue from 40 to 22 flags on a fresh labeled sample while keeping all 16 accurate flags.</li>
+<li>Unified static CI checks (SARIF) for MCP tool metadata, agent memory, and RAG documents, paired with <code>loopcheck</code> (125 tests) for zero-instrumentation agent-trace waste and regression audits (duplicate calls, stale retries, loop thrashing).</li>
+<li>Reported 53.7% holdout recall, 14.0% external recall on MCPTox (68/485) and MCP-Poison-Bench (12/86), and 0.05% FP on 3,974 real tools. Shipped authority baseline diffs (<code>aisec diff</code>) after external MCP maintainer false-positive feedback.</li>
+<li>In a companion <a href="https://github.com/Pyhroff/mcp-scan-study/blob/master/REPORT.md">mcpaudit study</a>, a scope-rule revision cut the review queue from 40 to 22 flags on a fresh labeled sample while retaining all 16 accurate flags.</li>
 </ul></div>
 
 <div class="item"><div class="head"><span><b>RAGTruth Review Queue</b> &mdash; grounding evaluation</span><span class="r"><a href="https://pyhroff.github.io/ragtruth/">Interactive demo</a></span></div>
-<ul><li>Benchmarked a numeric grounding check on 3,954 RAGTruth answers. Stripping list and citation numbers cut false alarms from 531 to 111 while recall fell from 48.1% to 20.0%.</li></ul></div>
+<ul><li>Benchmarked numeric grounding checks on 3,954 RAGTruth answers. Stripping list and citation numbers cut false alarms from 531 to 111 while documenting the recall trade-off (48.1% &rarr; 20.0%).</li></ul></div>
 
-<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/osiris">OSIRIS</a></b> &mdash; Python assistant runtime</span><span class="r"><a href="https://github.com/Pyhroff/osiris/blob/main/benchmarks/FINDINGS.md">Benchmark</a></span></div>
-<ul><li>Eight model provider adapters, failover, scoped tools, and embedding memory. On one CPU-only machine, a native Ollama adapter reduced one plain-generation comparison from about 100 s to 10 s. The tool-calling measurement was separate.</li></ul></div>
+<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/osiris">OSIRIS</a></b> &mdash; multi-provider Python assistant runtime</span><span class="r"><a href="https://github.com/Pyhroff/osiris/blob/main/benchmarks/FINDINGS.md">Benchmark</a></span></div>
+<ul><li>Eight LLM provider adapters, failover cooldowns, scoped tools, and SQLite embedding memory. Benchmarked local Ollama tool-calling (<code>qwen3</code> 10/10, <code>llama3.2</code> 7/10) and wrote a native adapter fixing <code>think:false</code> latency (~100&nbsp;s &rarr; ~10&nbsp;s on CPU plain generation).</li></ul></div>
 
-<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/lucid-housing-ai">Lucid</a></b> &mdash; housing-support team project</span><span class="r"><a href="https://github.com/Pyhroff/lucid-housing-ai/blob/main/eval/EVAL_RESULTS.md">Evaluation</a></span></div>
-<ul><li>Contributed <a href="https://github.com/Pyhroff/lucid-housing-ai/pull/6">missing household-size handling</a> and <a href="https://github.com/Pyhroff/lucid-housing-ai/pull/13">counterfactual hint fixes</a>, with decision logic regression tests. The team evaluated three intake fields on 23 synthetic scenarios and reported 91% extraction accuracy.</li></ul></div>
+<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/soc-parallax">SOC PARALLAX</a></b> &mdash; Windows/Sysmon detection platform</span><span class="r"><a href="https://github.com/Pyhroff/soc-parallax/blob/master/docs/EVALUATION.md">Evaluation</a></span></div>
+<ul><li>Deterministic pipeline using FastAPI, PostgreSQL, Neo4j, and Next.js with attributable risk scoring, versioned MITRE ATT&amp;CK rules, and evidence-checked LLM summaries (29.5% medium+ detection on 278 real EVTX attack files; 0 high-severity benign false alarms).</li></ul></div>
 
-<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/cloud-agent-radar">Cloud Agent Radar</a></b> &mdash; AWS workload and trace observability</span></div>
-<ul><li>Matched eight of nine locally recorded CloudTrail-format events to application spans by request ID in a Moto lab with a live model.</li></ul></div>
+<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/lucid-housing-ai">Lucid</a></b> &mdash; neuro-symbolic housing-support team project</span><span class="r"><a href="https://github.com/Pyhroff/lucid-housing-ai/blob/main/eval/EVAL_RESULTS.md">Evaluation</a></span></div>
+<ul><li>Contributed <a href="https://github.com/Pyhroff/lucid-housing-ai/pull/6">missing household-size handling</a> and <a href="https://github.com/Pyhroff/lucid-housing-ai/pull/13">counterfactual hint fixes</a> with decision-logic regression tests. The team evaluated three intake fields on 23 synthetic scenarios (91% live extraction accuracy).</li></ul></div>
 
 <h2>Technical skills</h2>
 <div class="skills">
-<p><b>Engineering</b> Python, SQL, asyncio, pytest, FastAPI, SQLite, Docker, GitHub Actions</p>
-<p><b>Applied AI</b> LLM tool calling, provider routing and failover, RAG, evaluation harnesses, Ollama</p>
-<p><b>Security</b> MCP, SARIF, threat modelling, Burp Suite, Nmap, OWASP Top 10</p>
+<p><b>Engineering</b> Python, SQL, asyncio, pytest, FastAPI, PostgreSQL, Neo4j, SQLite, Docker, GitHub Actions</p>
+<p><b>Applied AI</b> LLM tool calling, provider routing &amp; failover, RAG, evaluation harnesses, LangGraph, Ollama</p>
+<p><b>Security</b> MCP security, SARIF, threat modelling, MITRE ATT&amp;CK, Burp Suite, Nmap, OWASP Top 10</p>
 </div>
 
 <h2>Writing</h2>
-<p><a href="https://pyhroff.github.io/blog/what-public-mcp-configs-get-wrong.html">What 2,847 public MCP configs get wrong</a> &mdash; sampled findings, false positives, and corpus limitations.</p>
+<p><a href="https://pyhroff.github.io/blog/what-public-mcp-configs-get-wrong.html">What 2,847 public MCP configs get wrong</a> &middot; <a href="https://pyhroff.github.io/blog/how-an-mcp-server-hides-from-a-scanner.html">Five ways an MCP server can hide from a scanner</a> &middot; <a href="https://pyhroff.github.io/blog/static-scanners-miss-mcp-tool-poisoning.html">Static scanners miss most MCP tool poisoning</a></p>
 </body>
 </html>

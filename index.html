@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f4ec">
-    <title>Praising Harris Ratnam | Student &amp; Developer</title>
-    <meta name="description" content="Praising Harris Ratnam is a computer science student at IIIT Kottayam. Home of aisec-suite, a Python toolkit for AI agent security, and notes on applied AI and evaluation.">
-    <meta property="og:title" content="Praising Harris Ratnam | Student &amp; Developer">
+    <title>Praising Harris Ratnam | Applied AI &amp; AI Security Engineering</title>
+    <meta name="description" content="Praising Harris Ratnam builds static and runtime guardrails and empirical evaluations for LLM agents in Python. Home of aisec-suite and loopcheck. IIIT Kottayam, class of 2028.">
+    <meta property="og:title" content="Praising Harris Ratnam | Applied AI &amp; AI Security Engineering">
     <meta property="og:description" content="Home of aisec-suite, a Python toolkit for AI agent security, and notes on applied AI and evaluation. IIIT Kottayam, class of 2028.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pyhroff.github.io/">
@@ -41,9 +41,9 @@
     <main id="main" class="frame" tabindex="-1">
         <section class="hero" aria-labelledby="name">
             <div class="hero-copy">
-                <p class="eyebrow"><span class="kicker-rule" aria-hidden="true"></span> Student at IIIT Kottayam</p>
+                <p class="eyebrow"><span class="kicker-rule" aria-hidden="true"></span> Applied AI &amp; AI Security · IIIT Kottayam ’28</p>
                 <h1 id="name">Praising Harris <em>Ratnam</em></h1>
-                <p class="intro">I’m studying computer science and cybersecurity. My main project is <a href="#aisec-suite">aisec-suite</a>, a Python toolkit for checking what AI agents read. I also build assistants and measure how they behave when tools or models fail.</p>
+                <p class="intro">Building static and runtime guardrails and empirical evaluations for LLM agents in Python. Home of <a href="#aisec-suite">aisec-suite</a> and <a href="https://pypi.org/project/loopcheck/">loopcheck</a>, with eight merged upstream PRs across FastMCP, LiteLLM, SQLGlot, and SQLFluff.</p>
                 <div class="hero-links">
                     <a class="button" href="#systems">See my work <span aria-hidden="true">↓</span></a>
                     <a class="text-link" href="resume.pdf">View résumé <span aria-hidden="true">↗</span></a>
@@ -144,6 +144,7 @@
                         <h3>aisec-suite</h3>
                         <p>A Python CLI for reviewing the inputs AI agents read. It consolidates static findings in CI, with published evaluations that show how much the detector misses on independent benchmarks.</p>
                         <ul class="project-links">
+                            <li><a href="playground/">Try the detector playground <span aria-hidden="true">↗</span></a></li>
                             <li><a href="aisec-walkthrough/">Watch the CLI walkthrough (34s) <span aria-hidden="true">↗</span></a></li>
                             <li><a href="build-notes/#aisec-suite">Read the benchmark <span aria-hidden="true">↗</span></a></li>
                             <li><a href="https://pypi.org/project/aisec-suite/">Install from PyPI <span aria-hidden="true">↗</span></a></li>
@@ -193,12 +194,11 @@
             <details class="archive">
                 <summary>More projects <span aria-hidden="true">+</span></summary>
                 <ul class="archive-list">
-                    <li><div><a href="https://github.com/Pyhroff/cloud-agent-radar">Cloud Agent Radar</a><p>AWS workload discovery and audit-to-trace correlation. Tested in a local Moto lab.</p></div><a href="https://github.com/Pyhroff/cloud-agent-radar#reproduce-and-inspect-the-evidence">Evidence ↗</a></li>
+                    <li><div><a href="https://github.com/Pyhroff/loopcheck">loopcheck</a><p>Zero-instrumentation CLI to catch duplicate calls, stale retries, and regressions in agent traces.</p></div><a href="https://pypi.org/project/loopcheck/">PyPI ↗</a></li>
+                    <li><div><a href="https://github.com/Pyhroff/soc-parallax">SOC Parallax</a><p>Detection pipeline with per-entity baselines, Neo4j incident graphs, and risk scores for Windows event logs.</p></div><a href="https://github.com/Pyhroff/soc-parallax/blob/master/docs/EVALUATION.md">Evaluation ↗</a></li>
                     <li><div><a href="https://github.com/Pyhroff/lucid-housing-ai">Lucid Housing AI</a><p>Team hackathon project. I contributed fixes for missing household size and misleading eligibility hints.</p></div><a href="build-notes/#lucid">Build note ↗</a></li>
-                    <li><div><a href="https://github.com/Pyhroff/soc-parallax">SOC Parallax</a><p>Detection pipeline with per-entity baselines and risk scores for Windows event logs.</p></div><a href="https://github.com/Pyhroff/soc-parallax/blob/master/docs/EVALUATION.md">Evaluation ↗</a></li>
                     <li><div><a href="https://github.com/Pyhroff/PhantomGrid">PhantomGrid</a><p>Team hackathon project on behavioral authentication. Evaluated on 300 synthetic sessions.</p></div><a href="https://github.com/Pyhroff/PhantomGrid/blob/master/benchmark_results.md">Benchmark ↗</a></li>
-                    <li><div><a href="https://github.com/Pyhroff/loopcheck">loopcheck</a><p>A CLI to find duplicate and redundant calls in agent traces.</p></div></li>
-                    <li><div><a href="https://pyhroff.github.io/churn-intelligence-mlops/">Churn Intelligence</a><p>Compared churn models and served an interpretable logistic-regression baseline.</p></div><a href="https://pyhroff.github.io/churn-intelligence-mlops/model_dashboard.html">Benchmark ↗</a></li>
+                    <li><div><a href="https://github.com/Pyhroff/ModelHawk">ModelHawk</a><p>Zero-dependency static scanner that inspects PyTorch/pickle opcodes for deserialization payloads.</p></div><a href="https://github.com/Pyhroff/ModelHawk">Code ↗</a></li>
                 </ul>
             </details>
         </section>
@@ -262,7 +262,7 @@
                 <ul class="contact-links">
                     <li><a href="resume.pdf">Résumé PDF ↗</a></li>
                     <li><a href="selected-work.pdf">Work samples ↗</a></li>
-                    <li><a href="https://www.linkedin.com/in/praising-harris/">LinkedIn ↗</a></li>
+                    <li><a href="https://www.linkedin.com/in/praising-harris-8a3320330">LinkedIn ↗</a></li>
                     <li><a href="https://github.com/Pyhroff">GitHub ↗</a></li>
                 </ul>
             </div>
