@@ -30,7 +30,7 @@
 <div class="contact">+91 9597691821 &nbsp;|&nbsp; <a href="mailto:praisingharris@gmail.com">praisingharris@gmail.com</a> &nbsp;|&nbsp; <a href="https://github.com/Pyhroff">github.com/Pyhroff</a> &nbsp;|&nbsp; <a href="https://pyhroff.github.io">pyhroff.github.io</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/praising-harris-8a3320330">LinkedIn</a> &nbsp;|&nbsp; <a href="https://tryhackme.com/p/Pyhroff">TryHackMe (Top 2%)</a></div>
 
 <h2>Summary</h2>
-<p>Computer science undergraduate (B.Tech CSE Cybersecurity, IIIT Kottayam &rsquo;28) building static and runtime guardrails and empirical evaluation harnesses for LLM agents in Python. Published <code>aisec-suite</code> and <code>loopcheck</code> on PyPI and contributed 8 merged upstream pull requests across FastMCP, LiteLLM, SQLGlot, and SQLFluff.</p>
+<p>Computer science undergraduate (B.Tech CSE Cybersecurity, IIIT Kottayam &rsquo;28) building static and runtime guardrails and empirical evaluation harnesses for LLM agents in Python. Published five security &amp; evaluation packages on PyPI (<code style="white-space:nowrap">aisec-suite</code>, <code style="white-space:nowrap">pyhroff-mcpaudit</code>, <code>memsentry</code>, <code style="white-space:nowrap">pyhroff-ragsentry</code>, <code>loopcheck</code>) and contributed 8 merged upstream PRs across FastMCP, LiteLLM, SQLGlot, and SQLFluff.</p>
 
 <h2>Education</h2>
 <div class="head"><span><b>IIIT Kottayam</b> (Indian Institute of Information Technology) &mdash; B.Tech CSE (Cybersecurity)</span><span class="r">2024 &ndash; 2028 &nbsp;|&nbsp; CGPA 7.9</span></div>
@@ -48,10 +48,10 @@
 </ul></div>
 
 <h2>Selected projects</h2>
-<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/aisec-suite">aisec-suite</a> &amp; <a href="https://github.com/Pyhroff/loopcheck">loopcheck</a></b> &mdash; AI agent security &amp; trace-audit CLIs</span><span class="r"><a href="https://pypi.org/project/aisec-suite/">PyPI v0.12.0</a> &middot; <a href="https://pypi.org/project/loopcheck/">loopcheck v0.9.0</a> &middot; <a href="https://pyhroff.github.io/playground/">Playground</a></span></div>
+<div class="item"><div class="head"><span><b><a href="https://github.com/Pyhroff/aisec-suite">aisec-suite</a> &amp; <a href="https://github.com/Pyhroff/loopcheck">loopcheck</a></b> &mdash; AI agent security &amp; trace-audit CLIs</span><span class="r"><a href="https://pypi.org/project/aisec-suite/">PyPI</a> &middot; <a href="https://pyhroff.github.io/playground/">Playground</a> &middot; <a href="https://pyhroff.github.io/unicode-inspector/">Inspector</a></span></div>
 <ul>
-<li>Unified static CI checks (SARIF) for MCP tool metadata, agent memory, and RAG documents, paired with <code>loopcheck</code> (125 tests) for zero-instrumentation agent-trace waste and regression audits (duplicate calls, stale retries, loop thrashing).</li>
-<li>Reported 53.7% holdout recall, 14.0% external recall on MCPTox (68/485) and MCP-Poison-Bench (12/86), and 0.05% FP on 3,974 real tools. Shipped authority baseline diffs (<code>aisec diff</code>) after external MCP maintainer false-positive feedback.</li>
+<li>Unified static CI checks (SARIF) across MCP tool metadata (<code>mcpaudit v0.11.4</code>, 318 tests), agent memory (<code>memsentry v1.4.0</code>, 119 tests), and RAG pipelines (<code>ragsentry v1.3.0</code> + offline hybrid-search service, 0.95 hit@4, 144 tests), paired with <code>loopcheck v0.9.0</code> (125 tests) for zero-instrumentation agent-trace waste and regression audits.</li>
+<li>Hardened structural detector to 57.4% held-out recall (31/54 medium+) and 0.03% FP (1/3,974 real tools; 14.0% external recall on MCPTox 68/485 &amp; Poison-Bench 12/86). Closed 24/24 Unicode/Markdown/base64 evasion bypasses with 0 security FPs on external repo <code>quantified-self-mcp</code>, plus trigger-bound <code>aisec diff</code> baselines.</li>
 <li>In a companion <a href="https://github.com/Pyhroff/mcp-scan-study/blob/master/REPORT.md">mcpaudit study</a>, a scope-rule revision cut the review queue from 40 to 22 flags on a fresh labeled sample while retaining all 16 accurate flags.</li>
 </ul></div>
 
@@ -75,6 +75,6 @@
 </div>
 
 <h2>Writing</h2>
-<p><a href="https://pyhroff.github.io/blog/what-public-mcp-configs-get-wrong.html">What 2,847 public MCP configs get wrong</a> &middot; <a href="https://pyhroff.github.io/blog/how-an-mcp-server-hides-from-a-scanner.html">Five ways an MCP server can hide from a scanner</a> &middot; <a href="https://pyhroff.github.io/blog/static-scanners-miss-mcp-tool-poisoning.html">Static scanners miss most MCP tool poisoning</a></p>
+<p><a href="https://pyhroff.github.io/blog/seven-ways-to-bypass-static-agent-scanners.html">Seven cheap ways to bypass static AI agent scanners</a> &middot; <a href="https://pyhroff.github.io/blog/what-public-mcp-configs-get-wrong.html">What 2,847 public MCP configs get wrong</a> &middot; <a href="https://pyhroff.github.io/blog/how-an-mcp-server-hides-from-a-scanner.html">Five ways an MCP server can hide from a scanner</a> &middot; <a href="https://pyhroff.github.io/blog/static-scanners-miss-mcp-tool-poisoning.html">Static scanners miss most MCP tool poisoning</a></p>
 </body>
 </html>
