@@ -39,19 +39,19 @@ tabs.addEventListener("keydown", (event) => {
 const demonstrations = {
     aisec: {
         mcptox: {
-            "aisec-input": "MCPTox · 0.05% FP (2 / 3,974 tools) · 53.7% holdout",
-            "aisec-output": "14.0% external recall · 0.05% FP",
+            "aisec-input": "MCPTox · 0.03% FP (1 / 3,974 tools) · 57.4% holdout",
+            "aisec-output": "14.0% external recall · 0.03% FP",
             "aisec-detail": "68 of 485 independently authored attacks flagged (doc-phrased payloads bypass static rules).",
         },
         poisonbench: {
-            "aisec-input": "MCP-Poison-Bench · 0.05% FP (2 / 3,974 tools) · 53.7% holdout",
-            "aisec-output": "14.0% external recall · 0.05% FP",
+            "aisec-input": "MCP-Poison-Bench · 0.03% FP (1 / 3,974 tools) · 57.4% holdout",
+            "aisec-output": "14.0% external recall · 0.03% FP",
             "aisec-detail": "12 of 86 metadata payloads flagged (doc-phrased payloads bypass static rules).",
         },
         holdout: {
-            "aisec-input": "Self-authored holdout · 0.05% FP (2 / 3,974 tools)",
-            "aisec-output": "53.7% holdout recall · 0.05% FP",
-            "aisec-detail": "29 of 54 cases flagged at medium severity or above.",
+            "aisec-input": "Self-authored holdout · 0.03% FP (1 / 3,974 tools)",
+            "aisec-output": "57.4% holdout recall · 0.03% FP",
+            "aisec-detail": "31 of 54 cases flagged at medium severity or above.",
         },
     },
     osiris: {
