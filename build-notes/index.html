@@ -54,7 +54,7 @@
                 <h3>What I built</h3>
                 <p>A Python CLI that scans MCP tool metadata, agent memory files, and RAG documents. It combines findings into a common report for CI and supports SARIF for review in code-scanning tools.</p>
                 <h3>What the evidence says</h3>
-                <p>At the structural detector’s medium-or-higher threshold, recall was 53.7% (29/54) on my own holdout, which was evaluated three times. Recall was 14.0% on each external set (68/485 on MCPTox and 12/86 on the second external set). I excluded an experimental classifier after combining it with the detector added only two detections on MCPTox and raised false alarms from 0.05% to 2.94% on 3,974 legitimate tool descriptions.</p>
+                <p>At the structural detector’s medium-or-higher threshold (v0.13.0), recall is 57.4% (31/54) on my own holdout (evaluated four times) at a 0.03% false-positive rate (1/3,974 real tool descriptions). External recall was 14.0% on each independent set (68/485 on MCPTox and 12/86 on the second external set). I excluded an experimental classifier after combining it with the detector added only two detections on MCPTox and raised false alarms from 0.05% to 2.94% on those 3,974 descriptions.</p>
                 <ul class="note-links">
                     <li><a href="../aisec-walkthrough/">Watch the CLI walkthrough (34s) ↗</a></li>
                     <li><a href="https://pypi.org/project/aisec-suite/">PyPI listing ↗</a></li>
