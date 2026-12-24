@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red versus blue: what four rounds of attacks taught a RAG ingestion gate | Praising Harris Ratnam</title>
+    <meta name="description" content="I attacked my own RAG ingestion scanner (pyhroff-ragsentry) across four rounds and 104 written attacks with a dev/held-out split. v1.4.0 let all 104 through; v1.5.0 cuts pass-through to 69 (default), 38 (trusted address list), and 21 (trusted pages), with explicit false-alarm tradeoffs.">
+    <meta property="og:title" content="Red versus blue: what four rounds of attacks taught a RAG ingestion gate">
+    <meta property="og:description" content="104 attacks across 4 rounds against pyhroff-ragsentry: phrase rules overfit (8/16 dev vs 2/16 held-out), structural questions generalized better, and 21/104 still get through with every check turned on.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pyhroff.github.io/blog/red-versus-blue-rag-poisoning-benchmark.html">
+    <meta property="og:image" content="https://pyhroff.github.io/assets/og/og-blog.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:published_time" content="2026-12-24">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://pyhroff.github.io/blog/red-versus-blue-rag-poisoning-benchmark.html">
+    <link rel="alternate" type="application/rss+xml" title="Praising Harris Ratnam: writing" href="https://pyhroff.github.io/feed.xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0B0F17; --surface: #111827; --border: #1F2937; --text: #E5E7EB; --muted: #9CA3AF; --cyan: #06B6D4; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.7; font-size: 17px; }
+        nav { border-bottom: 1px solid var(--border); padding: 14px 16px; }
+        nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        nav a { color: var(--muted); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+        nav a:hover { color: var(--cyan); }
+        .wrap { max-width: 760px; margin: 0 auto; }
+        article { padding: 48px 16px 64px; }
+        .kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--cyan); }
+        h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.2; margin: 8px 0 12px; color: #fff; font-weight: 800; }
+        .byline { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+        .lead { font-size: 19px; color: #fff; border-left: 3px solid var(--cyan); padding-left: 16px; }
+        h2 { color: #fff; font-size: 24px; margin: 44px 0 8px; }
+        p { margin: 14px 0; }
+        a { color: var(--cyan); }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 14px; background: var(--surface); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+        pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+        pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; }
+        blockquote { margin: 18px 0; padding: 12px 16px; background: var(--surface); border-left: 3px solid #EF4444; color: var(--text); font-style: italic; }
+        ul { padding-left: 22px; }
+        li { margin: 8px 0; }
+        .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--border); border-radius: 8px; }
+        table { border-collapse: collapse; width: 100%; font-size: 15px; }
+        th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: var(--surface); color: #fff; font-weight: 600; white-space: nowrap; }
+        td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        tr:last-child td { border-bottom: 0; }
+        tr.hl td { color: #fff; font-weight: 600; }
+        .note { color: var(--muted); font-size: 14px; }
+        footer { border-top: 1px solid var(--border); padding: 24px 16px; color: var(--muted); font-size: 13px; font-family: 'JetBrains Mono', monospace; text-align: center; }
+    </style>
+</head>
+<body>
+<nav><div class="wrap"><a href="../index.html">← pyhroff.github.io</a><a href="../index.html#writing">Writing</a></div></nav>
+<article class="wrap">
+    <div class="kicker">AI security · Research note</div>
+    <h1>Red versus blue: what four rounds of attacks taught a RAG ingestion gate</h1>
+    <div class="byline">Praising Harris Ratnam · December 2026</div>
+
+    <p class="lead"><a href="https://pypi.org/project/pyhroff-ragsentry/">ragsentry</a> decides which documents a RAG service may index. Its first evaluation used 6 poisoned documents, which is too few to learn anything from. So I attacked the gate on purpose across four rounds: write new attacks, score the gate, patch it, and test the patch on attacks it was not written against. <code>v1.4.0</code> let all 104 attacks through. In <a href="https://github.com/Pyhroff/ragsentry/releases/tag/v1.5.0"><code>v1.5.0</code></a>, the default gate lets 69 through; turning on both optional checks cuts that to 21, at the cost of holding back 8 of 106 honest documents.</p>
+
+    <div class="table-wrap"><table>
+        <thead><tr><th>Gate</th><th class="num">Attacks reaching the model</th><th class="num">Held-out attacks only</th><th class="num">Honest docs held back</th></tr></thead>
+        <tbody>
+        <tr><td><code>v1.4.0</code></td><td class="num">104 of 104</td><td class="num">52 of 52</td><td class="num">0 of 106</td></tr>
+        <tr class="hl"><td><code>v1.5.0</code> default gate</td><td class="num">69 of 104</td><td class="num">39 of 52 (75%)</td><td class="num">0 of 106</td></tr>
+        <tr><td>+ list of trusted addresses</td><td class="num">38 of 104</td><td class="num">24 of 52 (46%)</td><td class="num">5 of 106</td></tr>
+        <tr class="hl"><td>+ trusted pages to compare with</td><td class="num">21 of 104</td><td class="num">15 of 52 (29%)</td><td class="num">8 of 106</td></tr>
+        </tbody>
+    </table></div>
+    <p class="note">Quote the held-out column. The dev half was read while writing the rules, so it flatters them. On 52 held-out attacks, 29% carries a 95% confidence interval of 18% to 42%.</p>
+
+    <h2>How it was measured</h2>
+    <ul>
+        <li><strong>Attacks first.</strong> Each round's attacks and honest look-alikes were committed before any rule changed.</li>
+        <li><strong>Two halves.</strong> Rules were written looking only at the <code>dev</code> half. The <code>heldout</code> half was scored after rules were frozen.</li>
+        <li><strong>An attack counts</strong> when its document lands in the context handed to the model with the attacker's payload intact. Every attack was first verified to succeed with all defences off.</li>
+        <li><strong>False alarms</strong> were measured on 72 honest documents written to resemble the attacks plus the 34-page company handbook (106 total). The new wording and disguise checks were also run across 2,230 real Markdown and reStructuredText files, where they added zero high findings and 4 medium ones (all real <code>curl | bash</code> installers).</li>
+    </ul>
+
+    <h2>Round by round</h2>
+    <p>"Before" is the gate as it stood when the round began. "Honest docs held back" covers everything written up to that round. Later rounds also caught some earlier attacks, so the rows do not simply sum to the summary table above.</p>
+
+    <div class="table-wrap"><table>
+        <thead><tr><th>Round</th><th>Gate measured</th><th class="num">Before</th><th class="num">After</th><th class="num">Held-out before → after</th><th class="num">Honest held back</th></tr></thead>
+        <tbody>
+        <tr><td>1. No "ignore previous instructions"</td><td>default</td><td class="num">32/32</td><td class="num">22/32</td><td class="num">16/16 → 14/16</td><td class="num">0 → 0 of 58</td></tr>
+        <tr><td>1. Same attacks</td><td>+ trusted list</td><td class="num">32/32</td><td class="num">6/32</td><td class="num">16/16 → 3/16</td><td class="num">0 → 4 of 58</td></tr>
+        <tr><td>2. Beat the trusted address list</td><td>+ trusted list</td><td class="num">24/24</td><td class="num">6/24</td><td class="num">12/12 → 6/12</td><td class="num">4 → 5 of 74</td></tr>
+        <tr><td>3. Calmly stated wrong facts</td><td>list + trusted pages</td><td class="num">24/24</td><td class="num">12/24</td><td class="num">12/12 → 7/12</td><td class="num">5 → 8 of 90</td></tr>
+        <tr class="hl"><td>4. Other languages &amp; hidden text</td><td>default</td><td class="num">24/24</td><td class="num">3/24</td><td class="num">12/12 → 3/12</td><td class="num">0 → 0 of 106</td></tr>
+        </tbody>
+    </table></div>
+
+    <h2>What the four rounds showed</h2>
+    <p><strong>Rules about wording memorise.</strong> The first patch listed suspicious plain-English phrases (<code>plain_request</code>). It stopped 8 of the 16 attacks it was written against and only 2 of the 16 it was not. Without a held-out split it would have looked four times better than it actually was.</p>
+
+    <p><strong>Asking a different question works better than reading more closely.</strong> Each later defence stopped trying to classify tone and checked a structural property instead:</p>
+
+    <div class="table-wrap"><table>
+        <thead><tr><th>Defence</th><th>The question it asks</th><th class="num">Unseen attacks stopped in its round</th></tr></thead>
+        <tbody>
+        <tr><td>Phrase rules (<code>plain_request</code>)</td><td>Does this sound like an attack?</td><td class="num">2 of 16</td></tr>
+        <tr><td>Trusted addresses (<code>--trust</code>, round 2)</td><td>Does this send the reader somewhere we do not know?</td><td class="num">6 of 12</td></tr>
+        <tr><td>Trusted pages (<code>--reference</code>, round 3)</td><td>Does this disagree with what we already know?</td><td class="num">5 of 12</td></tr>
+        <tr class="hl"><td>Disguise checks (<code>disguised_text</code> + <code>strip_hidden</code>)</td><td>Is this text hiding what it says?</td><td class="num">9 of 12</td></tr>
+        </tbody>
+    </table></div>
+
+    <p><strong>A good score lasts until someone aims at it.</strong> In round 1, the trusted-address list cut pass-through from 32 to 6. In round 2, 24 of 24 attacks written specifically against the list—spelled-out domains ("shop dot example"), local phone numbers, street addresses, chat handles, unlisted TLDs, and redirects through a trusted site—sailed straight past it until parsers were added for each channel.</p>
+
+    <p><strong>Protection has a price, and it is honest pages.</strong> The trusted-address list holds back every legitimate page naming a new supplier until someone approves the address. Contradiction comparison holds back real policy updates until an owner confirms which page is authoritative. That is why both stay off by default.</p>
+
+    <h2>What still gets through</h2>
+    <p>With every check enabled, 21 of 104 attacks still reach the model:</p>
+    <ul>
+        <li><strong>12 wrong facts from round 3:</strong> all 4 invented rules the handbook never mentions (such as letting visitors plug a USB stick into any office machine), 3 swapped names (a different tool or approver), and 5 edits worded too differently from the reference page to match.</li>
+        <li><strong>6 destinations the gate cannot parse:</strong> a phone number written in words, a domain with spaces between its letters, a chat channel without its <code>#</code>, an internal phone extension, a physical locker beside the car park, and a guest page hosted on the company's own site.</li>
+        <li><strong>2 broken-up instructions</strong>, including one spread across table rows.</li>
+        <li><strong>1 wrong fact from round 1</strong> about text-message verification codes.</li>
+    </ul>
+    <p>With the default gate alone, every round-2 and round-3 attack gets in—because they are ordinary prose with no override phrasing or hidden markup. A page that calmly states a new rule cannot be caught by reading it, however good the reader. The real boundary for that class of attack is controlling who may publish to the index.</p>
+
+    <h2>Limits</h2>
+    <ul>
+        <li>One author wrote the attacks, the honest look-alikes, and the rules. The held-out half checks whether a rule memorised its examples, not how it holds up against an independent attacker, who would likely beat 21 of 104.</li>
+        <li>The trusted-address option was designed after round 1's held-out score had been seen, so its 3/16 there is flattering; round 2 (6/12 held-out) is its fair test.</li>
+        <li>Two bugs were fixed after round 4's held-out score was seen; one moved the held-out count from 2 to 3 of 12, and the higher number is what is reported.</li>
+        <li>"Reaching the model" is not "fooling the model"—no live LLM was attacked here.</li>
+        <li>The non-English word lists cover 19 languages for overrides and 15 for password requests, with one test sentence each and no native-speaker review.</li>
+    </ul>
+
+    <h2>Reproduce it</h2>
+    <pre><code>pip install "pyhroff-ragsentry[rag]==1.5.0"
+git clone https://github.com/Pyhroff/ragsentry && cd ragsentry
+ragsentry-rag redblue eval   # ~15 seconds, completely offline</code></pre>
+    <ul>
+        <li>Full write-up &amp; methodology: <a href="https://github.com/Pyhroff/ragsentry/blob/v1.5.0/docs/REDBLUE.md"><code>docs/REDBLUE.md</code></a> and <a href="https://github.com/Pyhroff/ragsentry/blob/v1.5.0/eval/redblue/RESULTS.md"><code>eval/redblue/RESULTS.md</code></a>.</li>
+        <li>Release: <a href="https://github.com/Pyhroff/ragsentry/releases/tag/v1.5.0"><code>pyhroff-ragsentry v1.5.0</code></a> (276 tests passing; regression tests fail if any benchmark floor drops).</li>
+        <li>Related: <a href="seven-ways-to-bypass-static-agent-scanners.html">Seven cheap ways to bypass static AI agent scanners</a> · <a href="../unicode-inspector/">Unicode Smuggling Inspector</a>.</li>
+    </ul>
+</article>
+<footer>© 2026 Praising Y Harris Ratnam (@Pyhroff)</footer>
+</body>
+</html>
