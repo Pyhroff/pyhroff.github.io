@@ -6,7 +6,14 @@
     <atom:link href="https://pyhroff.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on AI security tooling and what it misses.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Red versus blue: what four rounds of attacks taught a RAG ingestion gate</title>
+      <link>https://pyhroff.github.io/blog/red-versus-blue-rag-poisoning-benchmark.html</link>
+      <guid isPermaLink="true">https://pyhroff.github.io/blog/red-versus-blue-rag-poisoning-benchmark.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>I attacked my own RAG ingestion scanner (pyhroff-ragsentry) across four rounds and 104 written attacks with a dev/held-out split. v1.4.0 let all 104 through; v1.5.0 cuts pass-through to 69 (default), 38 (trusted address list), and 21 (trusted pages), with explicit false-alarm tradeoffs.</description>
+    </item>
     <item>
       <title>Seven cheap ways to bypass static AI agent scanners</title>
       <link>https://pyhroff.github.io/blog/seven-ways-to-bypass-static-agent-scanners.html</link>
