@@ -89,8 +89,9 @@
     <a href="https://pyodide.org">Pyodide</a>; nothing you paste is sent anywhere.</p>
 
   <div class="card notice" role="note">
-    <strong>What this is, and is not.</strong> It is a review aid. On attacks I wrote, held out from development, it finds
-    57.4%; on attacks written by other researchers it finds 14.0%; it flagged 1 of 3,974 real tool descriptions (0.03%).
+    <strong>What this is, and is not.</strong> It is a review aid. On attacks written by other researchers, the older v0.5.0
+    found 14.0%. This version (v0.13.0) finds 57.4% of the 54 attacks I wrote to test it, and it flagged 1 of 3,974 real tool
+    descriptions (0.03%). I re-scored those while changing the detector, so treat both numbers as optimistic.
     It does not catch attacks phrased as ordinary documentation (see the "missed" example). A clean result is not a
     safety guarantee. Method and caveats:
     <a href="https://github.com/Pyhroff/aisec-suite/blob/master/docs/STUDY.md">the study</a> and
